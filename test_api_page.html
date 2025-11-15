@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试页面</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9e9e9;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>API测试页面</h1>
+    
+    <div class="container">
+        <h2>测试商品列表API</h2>
+        <button onclick="testProductList()">测试 /api/products/</button>
+        <div id="productListResult" class="result">等待测试...</div>
+    </div>
+    
+    <div class="container">
+        <h2>测试商品详情API</h2>
+        <input type="number" id="productId" value="1" min="1">
+        <button onclick="testProductDetail()">测试商品详情</button>
+        <div id="productDetailResult" class="result">等待测试...</div>
+    </div>
+    
+    <div class="container">
+        <h2>测试分类列表API</h2>
+        <button onclick="testCategories()">测试 /api/categories/</button>
+        <div id="categoriesResult" class="result">等待测试...</div>
+    </div>
+    
+    <div class="loading" id="loading">正在加载...</div>
+    
+    <script>
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        function displayResult(elementId, data, error = null) {
+            const resultElement = document.getElementById(elementId);
+            if (error) {
+                resultElement.innerHTML = `错误: ${JSON.stringify(error, null, 2)}`;
+                resultElement.style.color = 'red';
+            } else {
+                resultElement.innerHTML = JSON.stringify(data, null, 2);
+                resultElement.style.color = 'black';
+            }
+        }
+        
+        async function testProductList() {
+            showLoading();
+            try {
+                const response = await axios.get('/api/products/');
+                displayResult('productListResult', response.data);
+                
+                // 如果返回了商品数据，显示商品卡片预览
+                if (Array.isArray(response.data) && response.data.length > 0) {
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'product-preview';
+                    previewDiv.innerHTML = `<h3>商品预览 (共${response.data.length}个商品)</h3>`;
+                    
+                    // 只显示前3个商品作为预览
+                    response.data.slice(0, 3).forEach(product => {
+                        const card = document.createElement('div');
+                        card.style.border = '1px solid #ddd';
+                        card.style.padding = '10px';
+                        card.style.margin = '10px 0';
+                        card.style.borderRadius = '4px';
+                        
+                        card.innerHTML = `
+                            <h4>${product.title || '未命名商品'}</h4>
+                            <p>价格: ¥${product.price || '0'}</p>
+                            <p>ID: ${product.id}</p>
+                            <p>分类: ${product.category?.name || '未分类'}</p>
+                        `;
+                        
+                        previewDiv.appendChild(card);
+                    });
+                    
+                    // 移除之前的预览（如果存在）
+                    const oldPreview = resultElement.nextElementSibling;
+                    if (oldPreview && oldPreview.className === 'product-preview') {
+                        oldPreview.remove();
+                    }
+                    
+                    resultElement.parentNode.appendChild(previewDiv);
+                }
+                
+            } catch (error) {
+                displayResult('productListResult', null, {
+                    message: error.message,
+                    response: error.response?.data,
+                    status: error.response?.status
+                });
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function testProductDetail() {
+            const productId = document.getElementById('productId').value;
+            showLoading();
+            try {
+                const response = await axios.get(`/api/products/${productId}/`);
+                displayResult('productDetailResult', response.data);
+            } catch (error) {
+                displayResult('productDetailResult', null, {
+                    message: error.message,
+                    response: error.response?.data,
+                    status: error.response?.status
+                });
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function testCategories() {
+            showLoading();
+            try {
+                const response = await axios.get('/api/categories/');
+                displayResult('categoriesResult', response.data);
+            } catch (error) {
+                displayResult('categoriesResult', null, {
+                    message: error.message,
+                    response: error.response?.data,
+                    status: error.response?.status
+                });
+            } finally {
+                hideLoading();
+            }
+        }
+    </script>
+</body>
+</html>

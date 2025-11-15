@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台 - 文件访问测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .file-list {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .file-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .file-item:hover {
+            background-color: #e9ecef;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .server-info {
+            text-align: center;
+            margin-top: 30px;
+            color: #6c757d;
+        }
+        .warning {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>校园二手交易平台 - 前端文件访问</h1>
+    
+    <div class="file-list">
+        <h2>可用HTML文件列表</h2>
+        <div class="file-item"><a href="index.html" target="_blank">首页 (index.html)</a></div>
+        <div class="file-item"><a href="login.html" target="_blank">登录页面 (login.html)</a></div>
+        <div class="file-item"><a href="messages.html" target="_blank">消息页面 (messages.html)</a></div>
+        <div class="file-item"><a href="messages_new.html" target="_blank">新消息页面 (messages_new.html)</a></div>
+        <div class="file-item"><a href="chat.html" target="_blank">聊天页面 (chat.html)</a></div>
+        <div class="file-item"><a href="navbar.html" target="_blank">导航栏组件 (navbar.html)</a></div>
+    </div>
+    
+    <div class="server-info">
+        <p>Python HTTP服务器正在运行在端口 8080</p>
+        <p class="warning">注意：这是静态文件服务器，API调用和动态功能需要Django后端支持</p>
+        <p>服务器地址：http://127.0.0.1:8080</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": 7,
+  "title": "测试商品带图片",
+  "description": "用于测试图片上传和显示的商品",
+  "price": "99.99",
+  "status": 0,
+  "created_at": "2025-11-03T19:05:36.668667+08:00",
+  "updated_at": "2025-11-03T19:05:36.668685+08:00",
+  "seller": {
+    "id": 1,
+    "student_id": "",
+    "username": "admin",
+    "real_name": "",
+    "phone_number": "",
+    "avatar": null,
+    "created_at": "2025-10-30T23:17:06.213005+08:00"
+  },
+  "category": {
+    "id": 1,
+    "name": "教材图书",
+    "description": "各类教材、课外书籍等"
+  },
+  "images": [
+    {
+      "id": 5,
+      "image": "http://127.0.0.1:8000/media/product_images/test_image_nsbYA1O.svg"
+    }
+  ],
+  "contact_phone": "13800138000",
+  "contact_description": null,
+  "condition": "good",
+  "trade_method": [
+    "线上支付",
+    "线下自提"
+  ],
+  "trade_location": "学校图书馆"
+}

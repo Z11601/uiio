@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册 - 贵州中医药大学二手交易平台</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .login-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .form-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-button:hover {
+            background-color: #357abd;
+        }
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .error {
+            color: #e74c3c;
+        }
+        .success {
+            color: #2ecc71;
+        }
+        .switch-form {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .switch-form button {
+            background: none;
+            border: none;
+            color: #4a90e2;
+            cursor: pointer;
+            padding: 0;
+            font-size: 14px;
+        }
+        .switch-form button:hover {
+            text-decoration: underline;
+        }
+        .test-account {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .test-account p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .verify-tip {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .auth-info {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- 登录表单 -->
+        <div id="loginFormContainer">
+            <h2 class="form-title">登录 - 贵州中医药大学二手交易平台</h2>
+            <div class="auth-info">
+                本平台实行学号实名认证，确保校园交易安全
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="submit-button">登录</button>
+                <div id="loginMessage" class="message"></div>
+            </form>
+            <div class="switch-form">
+                还没有账号？ <button id="showRegister">立即注册</button>
+            </div>
+            <div class="test-account">
+                <p><strong>测试账号：</strong></p>
+                <p>用户名: testuser</p>
+                <p>密码: testpassword123</p>
+            </div>
+        </div>
+        
+        <!-- 注册表单 -->
+        <div id="registerFormContainer" style="display: none;">
+            <h2 class="form-title">注册 - 贵州中医药大学二手交易平台</h2>
+            <div class="auth-info">
+                请绑定真实学号进行实名认证
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" placeholder="请输入密码（至少6位）" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">确认密码</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="请再次输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">学号 <span style="color: #e74c3c;">*</span></label>
+                    <input type="text" id="studentId" placeholder="请输入真实学号" required>
+                    <div class="verify-tip">学号将用于实名认证，请确保输入真实信息</div>
+                </div>
+                <div class="form-group">
+                    <label for="realName">真实姓名 <span style="color: #e74c3c;">*</span></label>
+                    <input type="text" id="realName" placeholder="请输入真实姓名" required>
+                    <div class="verify-tip">姓名将与学号进行匹配验证</div>
+                </div>
+                <button type="submit" class="submit-button">注册并认证</button>
+                <div id="registerMessage" class="message"></div>
+            </form>
+            <div class="switch-form">
+                已有账号？ <button id="showLogin">返回登录</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const loginFormContainer = document.getElementById('loginFormContainer');
+            const registerFormContainer = document.getElementById('registerFormContainer');
+            const showRegisterBtn = document.getElementById('showRegister');
+            const showLoginBtn = document.getElementById('showLogin');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginMessage = document.getElementById('loginMessage');
+            const registerMessage = document.getElementById('registerMessage');
+
+            // 模拟用户数据存储
+            let users = JSON.parse(localStorage.getItem('users')) || {
+                'testuser': {
+                    password: 'testpassword123',
+                    token: 'mock-token-123456',
+                    studentId: '2020000001',
+                    realName: '测试用户'
+                }
+            };
+
+            // 保存用户数据到localStorage
+            function saveUsers() {
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            // 显示消息
+            function showMessage(element, message, isError = true) {
+                element.textContent = message;
+                element.className = `message ${isError ? 'error' : 'success'}`;
+                setTimeout(() => {
+                    element.textContent = '';
+                    element.className = 'message';
+                }, 3000);
+            }
+
+            // 检查是否已经登录
+            function checkLoginStatus() {
+                const token = localStorage.getItem('token');
+                const user = localStorage.getItem('user');
+                if (token && user) {
+                    // 已登录，跳转到交易页面
+                    window.location.href = 'simple_trading.html';
+                }
+            }
+
+            // 表单切换功能
+            showRegisterBtn.addEventListener('click', function() {
+                loginFormContainer.style.display = 'none';
+                registerFormContainer.style.display = 'block';
+            });
+
+            showLoginBtn.addEventListener('click', function() {
+                registerFormContainer.style.display = 'none';
+                loginFormContainer.style.display = 'block';
+            });
+
+            // 生成随机token
+            function generateToken() {
+                return 'token-' + Math.random().toString(36).substr(2) + Date.now();
+            }
+
+            // 验证学号格式（这里简单验证，实际应该根据学校学号规则调整）
+            function validateStudentId(studentId) {
+                // 假设学号为10位数字
+                const studentIdRegex = /^\d{10}$/;
+                return studentIdRegex.test(studentId);
+            }
+
+            // 注册表单提交处理
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('registerUsername').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                const studentId = document.getElementById('studentId').value.trim();
+                const realName = document.getElementById('realName').value.trim();
+                
+                // 表单验证
+                if (!username) {
+                    showMessage(registerMessage, '请输入用户名');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showMessage(registerMessage, '密码长度至少为6位');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showMessage(registerMessage, '两次输入的密码不一致');
+                    return;
+                }
+                
+                if (!validateStudentId(studentId)) {
+                    showMessage(registerMessage, '学号格式不正确（应为10位数字）');
+                    return;
+                }
+                
+                if (!realName) {
+                    showMessage(registerMessage, '请输入真实姓名');
+                    return;
+                }
+                
+                // 检查用户名是否已存在
+                if (users[username]) {
+                    showMessage(registerMessage, '用户名已存在');
+                    return;
+                }
+                
+                // 检查学号是否已被使用（模拟实名认证）
+                for (const userId in users) {
+                    if (users[userId].studentId === studentId) {
+                        showMessage(registerMessage, '该学号已被注册');
+                        return;
+                    }
+                }
+                
+                // 模拟实名认证（这里只是基本验证，实际应该连接学校认证系统）
+                const isRealNameValid = realName.length >= 2 && /^[\u4e00-\u9fa5]+$/.test(realName);
+                if (!isRealNameValid) {
+                    showMessage(registerMessage, '真实姓名格式不正确');
+                    return;
+                }
+                
+                // 注册成功，创建用户
+                users[username] = {
+                    password: password,
+                    token: generateToken(),
+                    studentId: studentId,
+                    realName: realName,
+                    authStatus: '已认证' // 模拟已通过认证
+                };
+                
+                saveUsers();
+                
+                // 显示成功消息
+                showMessage(registerMessage, '注册成功！即将跳转到登录页面...', false);
+                
+                // 跳转到登录页面
+                setTimeout(() => {
+                    registerFormContainer.style.display = 'none';
+                    loginFormContainer.style.display = 'block';
+                    registerForm.reset();
+                }, 2000);
+            });
+
+            // 登录表单提交处理
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                
+                // 简单的登录验证
+                if (users[username] && users[username].password === password) {
+                    // 登录成功，存储用户信息
+                    localStorage.setItem('token', users[username].token);
+                    localStorage.setItem('user', username);
+                    localStorage.setItem('studentId', users[username].studentId);
+                    localStorage.setItem('realName', users[username].realName);
+                    
+                    // 跳转到交易页面
+                    window.location.href = 'simple_trading.html';
+                } else {
+                    // 登录失败，显示错误信息
+                    showMessage(loginMessage, '用户名或密码错误');
+                }
+            });
+
+            // 初始化时检查登录状态
+            checkLoginStatus();
+        });
+    </script>
+</body>
+</html>

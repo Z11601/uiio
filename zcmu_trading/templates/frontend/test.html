@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .file-list {
+            text-align: left;
+            margin: 20px auto;
+            max-width: 300px;
+        }
+        .file-list li {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>服务器测试成功</h1>
+        <p>HTTP 服务器正在运行，并且可以成功提供文件</p>
+        
+        <div class="success">✓ 页面加载成功</div>
+        
+        <h3>可用的HTML文件：</h3>
+        <ul class="file-list">
+            <li>index.html</li>
+            <li>messages.html</li>
+            <li>chat.html</li>
+            <li>login.html</li>
+            <li>messages_new.html</li>
+            <li>navbar.html</li>
+        </ul>
+        
+        <p>您可以通过以下链接访问这些页面：</p>
+        <p>http://127.0.0.1:8080/messages.html</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布商品 - 贵州中医药大学二手交易平台</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .header {
+            background-color: #409EFF;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        .content {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .publish-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        .publish-form h2 {
+            margin-bottom: 30px;
+            color: #333;
+            border-bottom: 1px solid #ebeef5;
+            padding-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #606266;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #409EFF;
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .radio-group label, .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .radio-group input[type="radio"], .checkbox-group input[type="checkbox"] {
+            margin-right: 6px;
+        }
+        .image-upload {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+        .image-upload-item {
+            width: 100px;
+            height: 100px;
+            border: 1px dashed #dcdfe6;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .image-upload-item:hover {
+            border-color: #409EFF;
+        }
+        .image-upload-item input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .image-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .form-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #409EFF;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #66b1ff;
+        }
+        .btn-secondary {
+            background-color: #909399;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #a6a9ad;
+        }
+        .error-message {
+            color: #f56c6c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .tip {
+            font-size: 12px;
+            color: #909399;
+            margin-top: 5px;
+        }
+        .price-input {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+        }
+        .price-input .form-control {
+            padding-left: 25px;
+        }
+        .price-symbol {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #606266;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="/" class="logo">贵州中医药大学二手交易平台</a>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="publish-form">
+            <h2>发布二手商品</h2>
+            
+            <form id="publish-product-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">商品标题 *</label>
+                    <input type="text" id="title" name="title" class="form-control" placeholder="请输入商品标题" maxlength="100" required>
+                    <div class="tip">标题长度在2-100个字符</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">商品分类 *</label>
+                    <select id="category" name="category" class="form-control" required>
+                        <option value="">请选择商品分类</option>
+                        <!-- 分类选项将通过JavaScript动态加载 -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>新旧程度 *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="condition" value="brand_new" required> 全新</label>
+                        <label><input type="radio" name="condition" value="like_new"> 几乎全新</label>
+                        <label><input type="radio" name="condition" value="good"> 良好</label>
+                        <label><input type="radio" name="condition" value="fair"> 一般</label>
+                        <label><input type="radio" name="condition" value="poor"> 较差</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>交易方式 *</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="trade_method" value="self_pickup"> 线下自提</label>
+                        <label><input type="checkbox" name="trade_method" value="delivery"> 送货上门</label>
+                    </div>
+                    <div id="trade-method-error" class="error-message" style="display: none;">请至少选择一种交易方式</div>
+                </div>
+                
+                <div id="trade-location-group" class="form-group" style="display: none;">
+                    <label for="trade_location">交易地点 *</label>
+                    <input type="text" id="trade_location" name="trade_location" class="form-control" placeholder="请输入交易地点，如学校某个具体位置" maxlength="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">商品价格 *</label>
+                    <div class="price-input">
+                        <span class="price-symbol">¥</span>
+                        <input type="number" id="price" name="price" class="form-control" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="tip">价格必须大于0</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact_phone">联系电话 *</label>
+                    <input type="tel" id="contact_phone" name="contact_phone" class="form-control" placeholder="请输入手机号" maxlength="11" required>
+                    <div id="phone-error" class="error-message" style="display: none;">请输入有效的手机号</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact_description">备注信息</label>
+                    <input type="text" id="contact_description" name="contact_description" class="form-control" placeholder="可以添加额外的联系方式或备注" maxlength="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">商品描述 *</label>
+                    <textarea id="description" name="description" class="form-control" rows="6" placeholder="请详细描述商品信息，如成色、购买时间、使用情况等" required></textarea>
+                    <div class="tip">描述长度在10-1000个字符</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>商品图片 *</label>
+                    <div class="image-upload">
+                        <div class="image-upload-item">
+                            <input type="file" id="image-upload" accept="image/*" multiple>
+                            <span>点击上传</span>
+                        </div>
+                    </div>
+                    <div id="images-container"></div>
+                    <div class="tip">请上传商品图片，最多9张，单张不超过5MB</div>
+                    <div id="images-error" class="error-message" style="display: none;">请至少上传一张商品图片</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">发布商品</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='/'">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // 存储选中的图片
+        const selectedImages = [];
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const token = localStorage.getItem('access_token');
+            if (!token) {
+                alert('请先登录');
+                window.location.href = '/login';
+                return false;
+            }
+            return true;
+        }
+        
+        // 加载分类
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories/');
+                const categories = await response.json();
+                const categorySelect = document.getElementById('category');
+                
+                categories.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.name;
+                    categorySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('加载分类失败:', error);
+                alert('加载分类失败，请刷新页面重试');
+            }
+        }
+        
+        // 处理图片上传
+        document.getElementById('image-upload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (!files.length) return;
+            
+            // 限制最多9张图片
+            if (selectedImages.length + files.length > 9) {
+                alert('最多只能上传9张图片');
+                return;
+            }
+            
+            for (let i = 0; i < files.length && selectedImages.length < 9; i++) {
+                const file = files[i];
+                
+                // 验证图片类型和大小
+                if (!file.type.match('image.*')) {
+                    alert('请上传图片文件');
+                    continue;
+                }
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('图片大小不能超过5MB');
+                    continue;
+                }
+                
+                // 添加到选中图片列表
+                selectedImages.push(file);
+                
+                // 创建预览
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imagesContainer = document.getElementById('images-container');
+                    const imgWrapper = document.createElement('div');
+                    imgWrapper.className = 'image-upload-item';
+                    imgWrapper.innerHTML = `
+                        <img src="${e.target.result}" class="image-preview">
+                        <button type="button" class="remove-image" data-index="${selectedImages.length - 1}">×</button>
+                    `;
+                    imagesContainer.appendChild(imgWrapper);
+                    
+                    // 添加删除事件
+                    imgWrapper.querySelector('.remove-image').addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        selectedImages.splice(index, 1);
+                        imagesContainer.removeChild(imgWrapper);
+                        
+                        // 更新索引
+                        updateImageIndices();
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            // 清空input以允许重复选择相同文件
+            this.value = '';
+        });
+        
+        // 更新图片索引
+        function updateImageIndices() {
+            const removeButtons = document.querySelectorAll('.remove-image');
+            removeButtons.forEach((button, index) => {
+                button.setAttribute('data-index', index);
+            });
+        }
+        
+        // 处理交易方式变化
+        const tradeMethodCheckboxes = document.querySelectorAll('input[name="trade_method"]');
+        tradeMethodCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const hasSelected = Array.from(tradeMethodCheckboxes).some(cb => cb.checked);
+                document.getElementById('trade-method-error').style.display = hasSelected ? 'none' : 'block';
+                
+                // 显示/隐藏交易地点
+                const tradeLocationGroup = document.getElementById('trade-location-group');
+                const tradeLocationInput = document.getElementById('trade_location');
+                
+                if (hasSelected) {
+                    tradeLocationGroup.style.display = 'block';
+                    tradeLocationInput.required = true;
+                } else {
+                    tradeLocationGroup.style.display = 'none';
+                    tradeLocationInput.required = false;
+                }
+            });
+        });
+        
+        // 验证手机号
+        document.getElementById('contact_phone').addEventListener('blur', function() {
+            const phone = this.value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            const phoneError = document.getElementById('phone-error');
+            
+            if (phone && !phoneRegex.test(phone)) {
+                phoneError.style.display = 'block';
+            } else {
+                phoneError.style.display = 'none';
+            }
+        });
+        
+        // 表单提交
+        document.getElementById('publish-product-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // 检查登录状态
+            if (!checkLoginStatus()) return;
+            
+            // 验证交易方式
+            const hasTradeMethod = Array.from(tradeMethodCheckboxes).some(cb => cb.checked);
+            if (!hasTradeMethod) {
+                document.getElementById('trade-method-error').style.display = 'block';
+                return;
+            }
+            
+            // 验证手机号
+            const phone = document.getElementById('contact_phone').value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(phone)) {
+                document.getElementById('phone-error').style.display = 'block';
+                return;
+            }
+            
+            // 验证图片
+            if (selectedImages.length === 0) {
+                document.getElementById('images-error').style.display = 'block';
+                return;
+            }
+            
+            // 准备FormData
+            const formData = new FormData();
+            formData.append('title', document.getElementById('title').value);
+            
+            // 将category转换为数字（主键）
+            const categoryId = parseInt(document.getElementById('category').value);
+            formData.append('category', categoryId);
+            
+            formData.append('price', document.getElementById('price').value);
+            formData.append('description', document.getElementById('description').value);
+            
+            // 确保contact_phone必填
+            formData.append('contact_phone', phone);
+            
+            // 添加status字段，后端API需要这个字段
+            formData.append('status', 'available');  // 设置为可用状态
+            
+            formData.append('condition', document.querySelector('input[name="condition"]:checked').value);
+            
+            // 添加交易方式
+            const tradeMethods = Array.from(tradeMethodCheckboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+            formData.append('trade_method', JSON.stringify(tradeMethods));
+            
+            // 添加交易地点
+            if (hasTradeMethod) {
+                formData.append('trade_location', document.getElementById('trade_location').value);
+            }
+            
+            // 添加备注信息
+            const contactDescription = document.getElementById('contact_description').value;
+            if (contactDescription) {
+                formData.append('contact_description', contactDescription);
+            }
+            
+            // 确保images必填（已在前面验证）
+            selectedImages.forEach(image => {
+                formData.append('images', image);
+            });
+            
+            try {
+                console.log('提交商品数据，图片数量:', selectedImages.length);
+                console.log('提交的表单数据字段:', Array.from(formData.keys()));
+                
+                // 使用相对路径API调用
+                const apiUrl = '/api/products/';
+                console.log('API调用路径:', apiUrl);
+                
+                // 发送请求（不再需要Authorization头）
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                console.log('请求状态码:', response.status);
+                console.log('请求状态文本:', response.statusText);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('商品发布成功，返回数据:', data);
+                    alert('商品发布成功！');
+                    window.location.href = `/product/${data.id}`;
+                } else {
+                    const errorData = await response.json();
+                    let errorMessage = '发布失败';
+                    
+                    console.log('发布失败，错误信息:', errorData);
+                    
+                    // 构建错误信息
+                    if (typeof errorData === 'object') {
+                        const errors = [];
+                        for (const [field, messages] of Object.entries(errorData)) {
+                            if (Array.isArray(messages)) {
+                                errors.push(...messages);
+                            } else {
+                                errors.push(messages);
+                            }
+                        }
+                        if (errors.length > 0) {
+                            errorMessage = errors.join('\n');
+                        }
+                    } else if (typeof errorData === 'string') {
+                        errorMessage = errorData;
+                    }
+                    
+                    alert(errorMessage);
+                }
+            } catch (error) {
+                console.error('发布商品捕获到异常:', error);
+                console.error('错误类型:', error.name);
+                console.error('错误信息:', error.message);
+                console.error('完整错误对象:', error);
+                
+                let errorMsg = '发布失败';
+                if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+                    errorMsg = '无法连接到服务器，请确认服务器正在运行';
+                } else if (error.name === 'NetworkError') {
+                    errorMsg = '网络连接错误，请检查网络设置';
+                } else {
+                    errorMsg = '发布失败: ' + error.message;
+                }
+                alert(errorMsg);
+            }
+        });
+        
+        // 页面加载时执行
+        window.onload = function() {
+            // 默认选中全新
+            document.querySelector('input[name="condition"][value="brand_new"]').checked = true;
+            
+            // 加载分类
+            loadCategories();
+            
+            // 检查登录状态
+            checkLoginStatus();
+        };
+    </script>
+</body>
+</html>

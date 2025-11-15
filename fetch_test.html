@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试页面（使用Fetch）</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            color: #1890ff;
+        }
+        .container {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #1890ff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #40a9ff;
+        }
+        .result {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+        }
+        .error {
+            color: #ff4d4f;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #1890ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>校园二手交易平台 API 测试</h1>
+    <p>本页面使用原生 Fetch API 测试后端 API 接口</p>
+    
+    <div class="loading" id="loading">正在请求数据...</div>
+    
+    <div class="container">
+        <h2>1. 测试商品列表 API</h2>
+        <button onclick="testProductList()">获取商品列表</button>
+        <div class="result" id="productListResult"></div>
+    </div>
+    
+    <div class="container">
+        <h2>2. 测试商品详情 API</h2>
+        <input type="number" id="productId" placeholder="输入商品ID" value="1">
+        <button onclick="testProductDetail()">获取商品详情</button>
+        <div class="result" id="productDetailResult"></div>
+    </div>
+    
+    <div class="container">
+        <h2>3. 测试分类列表 API</h2>
+        <button onclick="testCategories()">获取分类列表</button>
+        <div class="result" id="categoriesResult"></div>
+    </div>
+    
+    <div class="container">
+        <h2>4. 测试我的商品 API</h2>
+        <button onclick="testMyProducts()">获取我的商品</button>
+        <div class="result" id="myProductsResult"></div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://localhost:8000';
+        const loadingElement = document.getElementById('loading');
+        
+        // 显示加载状态
+        function showLoading() {
+            loadingElement.style.display = 'block';
+        }
+        
+        // 隐藏加载状态
+        function hideLoading() {
+            loadingElement.style.display = 'none';
+        }
+        
+        // 显示结果
+        function displayResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            if (isError) {
+                element.innerHTML = `<div class="error">错误: ${JSON.stringify(data, null, 2)}</div>`;
+            } else {
+                element.innerHTML = JSON.stringify(data, null, 2);
+            }
+        }
+        
+        // 测试商品列表 API
+        async function testProductList() {
+            showLoading();
+            try {
+                console.log('请求商品列表 API:', `${BASE_URL}/api/products/`);
+                const response = await fetch(`${BASE_URL}/api/products/`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('商品列表响应:', data);
+                displayResult('productListResult', data);
+            } catch (error) {
+                console.error('商品列表请求失败:', error);
+                displayResult('productListResult', { message: error.message, stack: error.stack }, true);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // 测试商品详情 API
+        async function testProductDetail() {
+            const productId = document.getElementById('productId').value;
+            showLoading();
+            
+            try {
+                console.log('请求商品详情 API:', `${BASE_URL}/api/products/${productId}/`);
+                const response = await fetch(`${BASE_URL}/api/products/${productId}/`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('商品详情响应:', data);
+                displayResult('productDetailResult', data);
+            } catch (error) {
+                console.error('商品详情请求失败:', error);
+                displayResult('productDetailResult', { message: error.message, stack: error.stack }, true);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // 测试分类列表 API
+        async function testCategories() {
+            showLoading();
+            try {
+                console.log('请求分类列表 API:', `${BASE_URL}/api/categories/`);
+                const response = await fetch(`${BASE_URL}/api/categories/`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('分类列表响应:', data);
+                displayResult('categoriesResult', data);
+            } catch (error) {
+                console.error('分类列表请求失败:', error);
+                displayResult('categoriesResult', { message: error.message, stack: error.stack }, true);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // 测试我的商品 API
+        async function testMyProducts() {
+            showLoading();
+            try {
+                console.log('请求我的商品 API:', `${BASE_URL}/api/my-products/`);
+                const response = await fetch(`${BASE_URL}/api/my-products/`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('我的商品响应:', data);
+                displayResult('myProductsResult', data);
+            } catch (error) {
+                console.error('我的商品请求失败:', error);
+                displayResult('myProductsResult', { message: error.message, stack: error.stack }, true);
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // 页面加载时自动测试商品列表
+        window.onload = function() {
+            testProductList();
+        };
+    </script>
+</body>
+</html>

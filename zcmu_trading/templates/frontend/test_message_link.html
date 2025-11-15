@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试消息中心链接</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .link-container {
+            margin: 20px 0;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #409EFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        a:hover {
+            background-color: #66b1ff;
+        }
+        .direct-link {
+            background-color: #67C23A;
+        }
+        .direct-link:hover {
+            background-color: #85ce61;
+        }
+        .script-link {
+            background-color: #E6A23C;
+        }
+        .script-link:hover {
+            background-color: #ebb563;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>测试消息中心链接跳转</h1>
+    
+    <div class="link-container">
+        <h3>直接链接测试</h3>
+        <a href="messages.html" class="direct-link">直接跳转到消息中心</a>
+    </div>
+    
+    <div class="link-container">
+        <h3>JavaScript跳转测试</h3>
+        <a href="#" onclick="window.location.href='messages.html'; return false;" class="script-link">通过JS跳转到消息中心</a>
+    </div>
+    
+    <div class="link-container">
+        <h3>登录模拟</h3>
+        <button onclick="simulateLogin()">模拟登录（生成token）</button>
+        <button onclick="simulateLogout()">模拟退出登录</button>
+    </div>
+    
+    <div class="link-container">
+        <h3>跳转到首页</h3>
+        <a href="index.html">返回首页</a>
+    </div>
+    
+    <script>
+        // 模拟登录功能
+        function simulateLogin() {
+            // 生成模拟token并保存到localStorage
+            localStorage.setItem('auth_token', 'mock_token_' + new Date().getTime());
+            localStorage.setItem('user_info', JSON.stringify({id: 1, student_id: '2021100001'}));
+            alert('已模拟登录，token已保存');
+        }
+        
+        // 模拟退出登录功能
+        function simulateLogout() {
+            // 清除localStorage中的token
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user_info');
+            alert('已模拟退出登录，token已清除');
+        }
+        
+        // 页面加载时检查是否已登录
+        window.onload = function() {
+            const token = localStorage.getItem('auth_token');
+            console.log('当前登录状态:', token ? '已登录' : '未登录');
+        };
+    </script>
+</body>
+</html>

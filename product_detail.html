@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 贵州中医药大学二手交易平台</title>
+    <!-- 引入Element Plus CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <style>
+        :root {
+            --primary-color: #409eff;
+            --success-color: #67c23a;
+            --warning-color: #e6a23c;
+            --danger-color: #f56c6c;
+            --text-primary: #303133;
+            --text-regular: #606266;
+            --text-secondary: #909399;
+            --border-color: #ebeef5;
+            --background-color: #f5f7fa;
+            --white: #ffffff;
+            --shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--text-regular);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* 商品详情卡片 */
+        .product-detail-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .product-main-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        /* 图片展示区 */
+        .image-gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: transform 0.3s;
+        }
+        
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .thumbnail-list {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        /* 商品信息区 */
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .current-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--danger-color);
+        }
+        
+        .original-price {
+            font-size: 16px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+        
+        .status-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .status-on-sale {
+            background-color: #ecf5ff;
+            color: var(--primary-color);
+        }
+        
+        .status-sold-out {
+            background-color: #f0f9eb;
+            color: var(--success-color);
+        }
+        
+        .status-off-shelf {
+            background-color: #f5f5f5;
+            color: var(--text-secondary);
+        }
+        
+        /* 信息列表 */
+        .info-list {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            width: 80px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        
+        .info-value {
+            color: var(--text-regular);
+            flex: 1;
+        }
+        
+        /* 联系方式 */
+        .contact-section {
+            margin-bottom: 25px;
+        }
+        
+        .contact-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: #ecf5ff;
+            border-radius: 8px;
+            color: var(--primary-color);
+        }
+        
+        /* 操作按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #66b1ff;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #85ce61;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #ebb563;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #f78989;
+        }
+        
+        /* 商品详情 */
+        .product-description-section {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .description-content {
+            line-height: 1.8;
+            color: var(--text-regular);
+            font-size: 16px;
+            white-space: pre-wrap;
+        }
+        
+        /* 推荐商品 */
+        .recommended-section {
+            margin-top: 30px;
+        }
+        
+        .recommended-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-card-info {
+            padding: 15px;
+        }
+        
+        .product-card-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-decoration: none;
+        }
+        
+        .product-card-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--danger-color);
+        }
+        
+        /* 聊天窗口 */
+        .chat-window-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .chat-window {
+            background-color: var(--white);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f8f8f8;
+        }
+        
+        .message-item {
+            margin-bottom: 20px;
+            display: flex;
+        }
+        
+        .message-item.own {
+            justify-content: flex-end;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            word-wrap: break-word;
+        }
+        
+        .message-item.other .message-content {
+            background-color: var(--white);
+            border-top-left-radius: 2px;
+        }
+        
+        .message-item.own .message-content {
+            background-color: var(--primary-color);
+            color: white;
+            border-top-right-radius: 2px;
+        }
+        
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            resize: none;
+            height: 80px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+        
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            float: right;
+        }
+        
+        /* 加载状态 */
+        .loading-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 错误状态 */
+        .error-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .error-icon {
+            font-size: 48px;
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            color: var(--text-regular);
+            margin-bottom: 20px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .product-main-info {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .product-title {
+                font-size: 20px;
+            }
+            
+            .current-price {
+                font-size: 28px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .product-description-section {
+                padding: 20px;
+            }
+            
+            .info-item {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .product-list {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .product-card-image {
+                height: 150px;
+            }
+            
+            .chat-window {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="logo">贵州中医药大学二手交易平台</a>
+            <div class="nav-links">
+                <a href="/">首页</a>
+                <a href="/publish">发布商品</a>
+                <a href="/my-products">我的商品</a>
+                <a href="/login" id="login-link">登录/注册</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 加载状态 -->
+        <div id="loading-container" class="loading-container">
+            <div class="loading-spinner"></div>
+        </div>
+        
+        <!-- 错误状态 -->
+        <div id="error-container" class="error-container" style="display: none;">
+            <div class="error-icon">❌</div>
+            <div class="error-message">商品不存在或已被删除</div>
+            <a href="/" class="btn btn-primary">返回首页</a>
+        </div>
+        
+        <!-- 商品详情卡片 -->
+        <div id="product-detail" style="display: none;">
+            <!-- 主信息区 -->
+            <div class="product-detail-card">
+                <div class="product-main-info">
+                    <!-- 图片展示区 -->
+                    <div class="image-gallery">
+                        <img id="main-image" class="main-image" src="" alt="商品主图">
+                        <div class="thumbnail-list" id="thumbnail-list">
+                            <!-- 缩略图将通过JS动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 商品信息区 -->
+                    <div class="product-info">
+                        <h1 class="product-title" id="product-title"></h1>
+                        
+                        <div class="price-section">
+                            <span class="current-price" id="current-price">￥0.00</span>
+                            <span class="original-price" id="original-price">￥0.00</span>
+                        </div>
+                        
+                        <div class="status-tag status-on-sale" id="status-tag">在售</div>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">卖家</div>
+                                <div class="info-value" id="seller-info">未知卖家</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">发布时间</div>
+                                <div class="info-value" id="publish-time">未知时间</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">分类</div>
+                                <div class="info-value" id="product-category">未分类</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">浏览量</div>
+                                <div class="info-value" id="view-count">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-section">
+                            <h3 class="contact-title">联系方式</h3>
+                            <div class="contact-info">
+                                <span>📱</span>
+                                <span id="contact-phone">未提供联系方式</span>
+                            </div>
+                            <p id="contact-description" style="margin-top: 10px; color: var(--text-secondary); font-size: 14px;"></p>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="contact-btn" class="btn btn-primary">联系卖家</button>
+                            <button id="favorite-btn" class="btn btn-success">收藏</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品详情 -->
+            <div class="product-description-section">
+                <h2 class="section-title">商品详情</h2>
+                <div class="description-content" id="product-description"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 推荐商品 -->
+    <div class="container">
+        <div class="recommended-section">
+            <h2 class="recommended-title">推荐商品</h2>
+            <div class="product-list" id="recommended-list">
+                <!-- 推荐商品将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 聊天窗口 -->
+    <div id="chat-window" class="chat-window-overlay" style="display: none;">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title" id="chat-seller-name">与卖家聊天</div>
+                <button id="close-chat" class="close-btn">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message-item other">
+                    <div class="message-content">你好，对这个商品感兴趣吗？</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <textarea class="chat-input" placeholder="请输入消息..." id="chat-input"></textarea>
+                <button class="send-btn" id="send-message">发送</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 模拟商品数据
+        const mockProduct = {
+            id: 1,
+            title: "苹果 MacBook Pro 14英寸 M2 Pro芯片 2023款 二手转让",
+            price: 11999,
+            original_price: 14999,
+            status: 0, // 0: 在售, 1: 已售, 2: 下架
+            images: [
+                "https://picsum.photos/id/1/800/800",
+                "https://picsum.photos/id/2/800/800",
+                "https://picsum.photos/id/3/800/800"
+            ],
+            description: "2023年9月购入，使用不到一年，成色9.9新。\n\n配置信息：\n- 芯片：M2 Pro (12核CPU, 19核GPU)\n- 内存：18GB\n- 存储：512GB SSD\n- 屏幕：14.2英寸 Liquid Retina XDR 显示屏\n\n配件齐全，包含原装充电器、充电线、包装盒。\n\n因换新电脑转让，价格可小刀。",
+            seller: {
+                student_id: "2021001001",
+                name: "张三"
+            },
+            created_at: "2023-11-01T10:30:00Z",
+            category: {
+                id: 1,
+                name: "数码产品"
+            },
+            contact_phone: "13800138000",
+            contact_description: "请在工作日10:00-18:00联系，支持校内面交",
+            view_count: 156
+        };
+        
+        // 模拟推荐商品数据
+        const mockRecommendedProducts = [
+            {
+                id: 2,
+                title: "iPad Air 5 2022款 10.9英寸 64GB 深空灰色",
+                price: 3899,
+                image: "https://picsum.photos/id/4/400/400"
+            },
+            {
+                id: 3,
+                title: "AirPods Pro 2 二代 主动降噪耳机",
+                price: 1299,
+                image: "https://picsum.photos/id/5/400/400"
+            },
+            {
+                id: 4,
+                title: "机械键盘 Cherry轴 RGB背光",
+                price: 399,
+                image: "https://picsum.photos/id/6/400/400"
+            },
+            {
+                id: 5,
+                title: "罗技 MX Master 3 无线鼠标",
+                price: 499,
+                image: "https://picsum.photos/id/7/400/400"
+            }
+        ];
+        
+        // DOM 元素
+        const loadingContainer = document.getElementById('loading-container');
+        const errorContainer = document.getElementById('error-container');
+        const productDetail = document.getElementById('product-detail');
+        const productTitle = document.getElementById('product-title');
+        const currentPrice = document.getElementById('current-price');
+        const originalPrice = document.getElementById('original-price');
+        const statusTag = document.getElementById('status-tag');
+        const mainImage = document.getElementById('main-image');
+        const thumbnailList = document.getElementById('thumbnail-list');
+        const sellerInfo = document.getElementById('seller-info');
+        const publishTime = document.getElementById('publish-time');
+        const productCategory = document.getElementById('product-category');
+        const viewCount = document.getElementById('view-count');
+        const contactPhone = document.getElementById('contact-phone');
+        const contactDescription = document.getElementById('contact-description');
+        const productDescription = document.getElementById('product-description');
+        const recommendedList = document.getElementById('recommended-list');
+        const contactBtn = document.getElementById('contact-btn');
+        const favoriteBtn = document.getElementById('favorite-btn');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const sendMessage = document.getElementById('send-message');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatSellerName = document.getElementById('chat-seller-name');
+        const loginLink = document.getElementById('login-link');
+        
+        // 格式化时间
+        function formatTime(timeString) {
+            const date = new Date(timeString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // 手机号脱敏
+        function maskPhoneNumber(phone) {
+            if (!phone || phone.length !== 11) return phone;
+            return phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+        }
+        
+        // 设置商品状态
+        function setProductStatus(status) {
+            const statusMap = {
+                0: { text: '在售', className: 'status-on-sale' },
+                1: { text: '已售出', className: 'status-sold-out' },
+                2: { text: '已下架', className: 'status-off-shelf' }
+            };
+            
+            const statusInfo = statusMap[status] || { text: '未知', className: '' };
+            statusTag.textContent = statusInfo.text;
+            
+            // 移除所有状态类
+            statusTag.classList.remove('status-on-sale', 'status-sold-out', 'status-off-shelf');
+            
+            // 添加当前状态类
+            statusTag.classList.add(statusInfo.className);
+            
+            // 根据状态禁用按钮
+            if (status !== 0) {
+                contactBtn.disabled = true;
+                contactBtn.style.opacity = '0.6';
+                contactBtn.textContent = '商品不可购买';
+            }
+        }
+        
+        // 加载商品详情
+        function loadProductDetail() {
+            // 模拟API延迟
+            setTimeout(() => {
+                // 隐藏加载状态
+                loadingContainer.style.display = 'none';
+                
+                // 显示商品详情
+                productDetail.style.display = 'block';
+                
+                // 设置商品信息
+                productTitle.textContent = mockProduct.title;
+                currentPrice.textContent = `￥${mockProduct.price.toFixed(2)}`;
+                originalPrice.textContent = `￥${mockProduct.original_price.toFixed(2)}`;
+                
+                // 设置状态
+                setProductStatus(mockProduct.status);
+                
+                // 设置主图片
+                mainImage.src = mockProduct.images[0];
+                
+                // 生成缩略图
+                mockProduct.images.forEach((image, index) => {
+                    const thumbnail = document.createElement('img');
+                    thumbnail.src = image;
+                    thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                    thumbnail.alt = `缩略图${index + 1}`;
+                    thumbnail.addEventListener('click', () => {
+                        mainImage.src = image;
+                        // 更新活动状态
+                        document.querySelectorAll('.thumbnail').forEach(t => {
+                            t.classList.remove('active');
+                        });
+                        thumbnail.classList.add('active');
+                    });
+                    thumbnailList.appendChild(thumbnail);
+                });
+                
+                // 设置其他信息
+                sellerInfo.textContent = mockProduct.seller.student_id;
+                publishTime.textContent = formatTime(mockProduct.created_at);
+                productCategory.textContent = mockProduct.category.name;
+                viewCount.textContent = mockProduct.view_count;
+                contactPhone.textContent = maskPhoneNumber(mockProduct.contact_phone);
+                contactDescription.textContent = mockProduct.contact_description;
+                productDescription.textContent = mockProduct.description;
+                
+                // 加载推荐商品
+                loadRecommendedProducts();
+                
+                // 更新聊天窗口标题
+                chatSellerName.textContent = `与 ${mockProduct.seller.name} 聊天`;
+                
+            }, 1000);
+        }
+        
+        // 加载推荐商品
+        function loadRecommendedProducts() {
+            mockRecommendedProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <a href="#" class="product-link">
+                        <img src="${product.image}" alt="${product.title}" class="product-card-image">
+                        <div class="product-card-info">
+                            <h3 class="product-card-title">${product.title}</h3>
+                            <div class="product-card-price">￥${product.price}</div>
+                        </div>
+                    </a>
+                `;
+                
+                // 添加点击事件
+                productCard.querySelector('.product-link').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert(`查看商品 ${product.id} 的详情`);
+                    // 实际项目中应该跳转到对应的商品详情页
+                    // window.location.href = `/product/${product.id}`;
+                });
+                
+                recommendedList.appendChild(productCard);
+            });
+        }
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('access_token') !== null;
+            
+            if (isLoggedIn) {
+                loginLink.textContent = '我的账号';
+            } else {
+                loginLink.textContent = '登录/注册';
+            }
+            
+            return isLoggedIn;
+        }
+        
+        // 发送消息
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // 创建新消息元素
+            const messageItem = document.createElement('div');
+            messageItem.className = 'message-item own';
+            messageItem.innerHTML = `<div class="message-content">${message}</div>`;
+            
+            // 添加到消息列表
+            chatMessages.appendChild(messageItem);
+            
+            // 滚动到底部
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // 清空输入框
+            chatInput.value = '';
+            
+            // 模拟回复
+            setTimeout(() => {
+                const replyItem = document.createElement('div');
+                replyItem.className = 'message-item other';
+                replyItem.innerHTML = `<div class="message-content">收到你的消息，我会尽快回复你！</div>`;
+                chatMessages.appendChild(replyItem);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        // 事件监听器
+        document.addEventListener('DOMContentLoaded', () => {
+            // 检查登录状态
+            checkLoginStatus();
+            
+            // 加载商品详情
+            loadProductDetail();
+            
+            // 联系卖家按钮
+            contactBtn.addEventListener('click', () => {
+                const isLoggedIn = checkLoginStatus();
+                if (isLoggedIn) {
+                    chatWindow.style.display = 'flex';
+                } else {
+                    alert('请先登录后再联系卖家');
+                    // 实际项目中应该跳转到登录页
+                    // window.location.href = '/login';
+                }
+            });
+            
+            // 收藏按钮
+            favoriteBtn.addEventListener('click', () => {
+                const isLoggedIn = checkLoginStatus();
+                if (isLoggedIn) {
+                    alert('已收藏商品');
+                    favoriteBtn.textContent = '已收藏';
+                    favoriteBtn.classList.remove('btn-success');
+                    favoriteBtn.classList.add('btn-warning');
+                } else {
+                    alert('请先登录后再收藏');
+                }
+            });
+            
+            // 关闭聊天窗口
+            closeChat.addEventListener('click', () => {
+                chatWindow.style.display = 'none';
+            });
+            
+            // 发送消息按钮
+            sendMessage.addEventListener('click', sendChatMessage);
+            
+            // 回车发送消息
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendChatMessage();
+                }
+            });
+            
+            // 点击聊天窗口外部关闭
+            chatWindow.addEventListener('click', (e) => {
+                if (e.target === chatWindow) {
+                    chatWindow.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

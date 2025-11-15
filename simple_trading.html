@@ -1,0 +1,4138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贵州中医药大学二手交易平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background-color: #409EFF;
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* 我的商品页面样式 */
+        .my-products-page {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #ebeef5;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #606266;
+            border-bottom: 2px solid transparent;
+            margin-right: 20px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #409EFF;
+            border-bottom-color: #409EFF;
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .product-management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .management-card {
+            background-color: white;
+            border: 1px solid #ebeef5;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .management-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .management-image {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .management-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .management-info {
+            padding: 15px;
+        }
+        
+        .management-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .management-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f56c6c;
+            margin-bottom: 10px;
+        }
+        
+        .management-meta {
+            font-size: 12px;
+            color: #909399;
+            margin-bottom: 15px;
+        }
+        
+        .management-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .management-actions button {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            background-color: white;
+            color: #606266;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .management-actions button:hover {
+            color: #409EFF;
+            border-color: #409EFF;
+        }
+        
+        .management-actions .edit-btn:hover {
+            background-color: #ecf5ff;
+        }
+        
+        .management-actions .offline-btn:hover {
+            color: #f56c6c;
+            border-color: #f56c6c;
+            background-color: #fef0f0;
+        }
+        
+        .management-actions .delete-btn:hover {
+            color: #f56c6c;
+            border-color: #f56c6c;
+            background-color: #fef0f0;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #909399;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+        }
+        
+        /* 编辑商品弹窗样式 */
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .edit-modal.active {
+            display: flex;
+        }
+        
+        .edit-modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .edit-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ebeef5;
+        }
+        
+        .edit-modal-header h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .close-modal {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background-color: transparent;
+            font-size: 20px;
+            color: #909399;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover {
+            background-color: #f0f0f0;
+            color: #606266;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            padding: 8px 15px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .search-bar button {
+            padding: 8px 20px;
+            background-color: #409EFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .search-bar button:hover {
+            background-color: #66b1ff;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .user-actions button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .publish-btn {
+            background-color: #67c23a;
+            color: white;
+        }
+        
+        .login-btn {
+            background-color: #fff;
+            color: #409EFF;
+            border: 1px solid #409EFF;
+        }
+        
+        /* 商品列表样式 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #f56c6c;
+            margin-bottom: 10px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #909399;
+        }
+        
+        /* 商品详情页样式 */
+        .product-detail {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-images {
+            flex: 0 0 400px;
+            height: 400px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        
+        .detail-images img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        
+        .detail-info {
+            flex: 1;
+        }
+        
+        .detail-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .detail-price {
+            font-size: 28px;
+            font-weight: 600;
+            color: #f56c6c;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .info-label {
+            width: 80px;
+            color: #909399;
+        }
+        
+        .info-value {
+            color: #606266;
+        }
+        
+        .contact-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ebeef5;
+        }
+        
+        .contact-section h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .contact-phone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .contact-desc {
+            font-size: 14px;
+            color: #606266;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .action-buttons button {
+            padding: 10px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .contact-btn {
+            background-color: #409EFF;
+            color: white;
+        }
+        
+        .collect-btn {
+            background-color: #67c23a;
+            color: white;
+        }
+        
+        .product-description {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #ebeef5;
+        }
+        
+        .product-description h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .description-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #606266;
+            white-space: pre-wrap;
+        }
+        
+        .back-button {
+            margin-bottom: 20px;
+            padding: 8px 20px;
+            background-color: #409EFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .back-button:hover {
+            background-color: #66b1ff;
+        }
+        
+        /* 页面切换控制 */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* 发布商品页面样式 */
+        .publish-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .publish-form h2 {
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #606266;
+            font-size: 14px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #409EFF;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        .form-group input[type="file"] {
+            padding: 5px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .cancel-btn {
+            padding: 10px 30px;
+            background-color: #909399;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #a6a9ad;
+        }
+        
+        /* 个人主页样式 */
+        .user-profile-page {
+            display: none;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .user-profile-page.active {
+            display: block;
+        }
+        
+        /* 个人资料头部 */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .school-verified {
+            background-color: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: normal;
+        }
+        
+        .profile-meta {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .profile-actions button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-profile-btn {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        .contact-profile-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-1px);
+        }
+        
+        .report-profile-btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .report-profile-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        /* 信誉信息卡片 */
+        .reputation-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .reputation-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .reputation-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .reputation-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 评价列表 */
+        .reviews-section {
+            margin-top: 20px;
+        }
+        
+        .reviews-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .review-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .review-author {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .review-rating {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .review-content {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .review-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        /* 商品列表区域 */
+        .profile-products-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        /* 个人中心选项卡 */
+        .user-center-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            padding: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .user-center-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .user-center-tab.active {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .user-center-tab:hover:not(.active) {
+            background-color: #f5f5f5;
+        }
+        
+        /* 收藏列表样式 */
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+.collections-grid .product-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.collections-grid .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.collections-grid .product-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.collections-grid .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.collections-grid .product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.collections-grid .product-info {
+    padding: 15px;
+}
+
+.collections-grid .product-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    color: #303133;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.collections-grid .product-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f56c6c;
+    margin: 0 0 5px 0;
+}
+
+.collections-grid .product-seller {
+    font-size: 14px;
+    color: #606266;
+    margin: 0 0 5px 0;
+}
+
+.collections-grid .product-time {
+    font-size: 12px;
+    color: #909399;
+    margin: 0;
+}
+            gap: 20px;
+        }
+        
+        /* 账号设置样式 */
+.avatar-group {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar-upload-container {
+    display: inline-block;
+    text-align: center;
+}
+
+.avatar-preview {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #dcdfe6;
+    margin: 0 auto 15px;
+    cursor: pointer;
+    background-color: #f0f2f5;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.avatar-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f2f5;
+}
+
+.avatar-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.avatar-text {
+    font-size: 12px;
+    color: #909399;
+}
+
+.avatar-upload-btn {
+    padding: 8px 16px;
+    background-color: #409EFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.avatar-upload-btn:hover {
+    background-color: #66b1ff;
+}
+
+.avatar-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #909399;
+}
+        .account-settings-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .settings-group {
+            margin-bottom: 25px;
+        }
+        
+        .settings-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .settings-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .settings-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .save-settings-btn {
+            background-color: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .save-settings-btn:hover {
+            background-color: #5a67d8;
+            transform: translateY(-1px);
+        }
+        
+        /* 空状态样式 */
+        .empty-profile-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-profile-state .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-profile-state p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        /* 适配移动设备 */
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .reputation-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    /* 个人中心特定样式 */
+        .user-center-tabs {
+            display: flex;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 4px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .user-center-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #606266;
+        }
+        
+        .user-center-tab.active {
+            background-color: #409EFF;
+            color: white;
+        }
+        
+        .user-center-tab:hover:not(.active) {
+            color: #409EFF;
+            background-color: #ecf5ff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .product-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            background-color: white;
+            color: #606266;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .filter-btn.active {
+            background-color: #409EFF;
+            color: white;
+            border-color: #409EFF;
+        }
+        
+        .filter-btn:hover:not(.active) {
+            color: #409EFF;
+            border-color: #409EFF;
+        }
+        
+        /* 确保这些元素只在个人中心页面显示 */
+        .user-profile-page:not(#user-center-page) .user-center-tabs,
+        .user-profile-page:not(#user-center-page) .product-filters {
+            display: none;
+        }
+        </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>贵州中医药大学二手交易平台</h1>
+            <div class="user-actions">
+                <button class="publish-btn">发布商品</button>
+                <button id="my-products-btn" style="padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; background-color: #e6a23c; color: white;">我的商品</button>
+                <button id="user-center-btn" style="padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; background-color: #909399; color: white;">个人中心</button>
+                <button id="message-center-btn" style="padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; background-color: #67c23a; color: white; position: relative;">
+                    消息中心
+                    <span id="unread-count" style="position: absolute; top: -5px; right: -5px; background-color: #f56c6c; color: white; font-size: 12px; padding: 2px 6px; border-radius: 10px; min-width: 20px; text-align: center;">2</span>
+                </button>
+                <span class="user-info">欢迎，用户</span>
+                <button class="login-btn">退出登录</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 编辑商品弹窗 -->
+    <div id="edit-modal" class="edit-modal">
+        <div class="edit-modal-content">
+            <div class="edit-modal-header">
+                <h3>编辑商品</h3>
+                <button class="close-modal">×</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-title">商品标题：</label>
+                <input type="text" id="edit-title" placeholder="请输入商品标题">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-price">商品价格：</label>
+                <input type="number" id="edit-price" step="0.01" placeholder="请输入商品价格">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-category">商品分类：</label>
+                <select id="edit-category">
+                    <option value="数码产品">数码产品</option>
+                    <option value="服饰鞋包">服饰鞋包</option>
+                    <option value="文体用品">文体用品</option>
+                    <option value="其他物品">其他物品</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-condition">新旧程度：</label>
+                <select id="edit-condition">
+                    <option value="全新">全新</option>
+                    <option value="几乎全新">几乎全新</option>
+                    <option value="9成新">9成新</option>
+                    <option value="8成新">8成新</option>
+                    <option value="7成新">7成新</option>
+                    <option value="6成新">6成新</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-contact">联系方式：</label>
+                <input type="text" id="edit-contact" placeholder="请输入手机号码或微信号">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-description">商品描述：</label>
+                <textarea id="edit-description" rows="6" placeholder="请详细描述商品信息"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button id="save-edit" class="publish-btn">保存修改</button>
+                <button id="cancel-edit" class="cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- 商品列表页面 -->
+        <div id="product-list-page" class="page active">
+            <div class="search-bar">
+                <input type="text" placeholder="搜索商品名称或描述">
+                <button>搜索</button>
+            </div>
+            
+            <!-- 商品分类导航 -->
+            <div class="category-nav" style="margin: 20px 0; padding: 15px; background-color: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <div class="category-title" style="font-size: 16px; font-weight: 500; margin-bottom: 15px; color: #303133;">商品分类</div>
+                <div class="category-list" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="category-btn active" data-category="all" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: #409EFF; color: white; cursor: pointer; font-size: 14px; transition: all 0.3s;">全部</button>
+                    <button class="category-btn" data-category="教材教辅" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">教材教辅</button>
+                    <button class="category-btn" data-category="数码产品" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">数码产品</button>
+                    <button class="category-btn" data-category="服饰鞋包" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">服饰鞋包</button>
+                    <button class="category-btn" data-category="生活用品" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">生活用品</button>
+                    <button class="category-btn" data-category="文体用品" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">文体用品</button>
+                    <button class="category-btn" data-category="其他物品" style="padding: 8px 16px; border: 1px solid #dcdfe6; border-radius: 20px; background-color: white; color: #606266; cursor: pointer; font-size: 14px; transition: all 0.3s;">其他物品</button>
+                </div>
+            </div>
+            
+            <!-- 精细筛选条件 -->
+            <div class="filter-section" style="margin: 20px 0; padding: 15px; background-color: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <div class="filter-title" style="font-size: 16px; font-weight: 500; margin-bottom: 15px; color: #303133;">筛选条件</div>
+                
+                <div class="filter-row" style="display: flex; gap: 20px; margin-bottom: 15px; flex-wrap: wrap;">
+                    <!-- 价格区间 -->
+                    <div class="filter-item" style="flex: 1; min-width: 200px;">
+                        <label style="display: block; margin-bottom: 8px; color: #606266; font-size: 14px;">价格区间</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="min-price" placeholder="最低价" style="flex: 1; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px;">
+                            <span style="align-self: center;">-</span>
+                            <input type="number" id="max-price" placeholder="最高价" style="flex: 1; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px;">
+                        </div>
+                    </div>
+                    
+                    <!-- 新旧程度 -->
+                    <div class="filter-item" style="flex: 1; min-width: 200px;">
+                        <label style="display: block; margin-bottom: 8px; color: #606266; font-size: 14px;">新旧程度</label>
+                        <select id="filter-condition" style="width: 100%; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px;">
+                            <option value="all">全部</option>
+                            <option value="全新">全新</option>
+                            <option value="几乎全新">几乎全新</option>
+                            <option value="9成新">9成新</option>
+                            <option value="8成新">8成新</option>
+                            <option value="7成新">7成新</option>
+                            <option value="6成新">6成新</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <!-- 发布时间 -->
+                    <div class="filter-item" style="flex: 1; min-width: 200px;">
+                        <label style="display: block; margin-bottom: 8px; color: #606266; font-size: 14px;">发布时间</label>
+                        <select id="filter-time" style="width: 100%; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px;">
+                            <option value="all">全部</option>
+                            <option value="today">今天</option>
+                            <option value="week">最近一周</option>
+                            <option value="month">最近一个月</option>
+                            <option value="year">最近一年</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 所在校区 -->
+                    <div class="filter-item" style="flex: 1; min-width: 200px;">
+                        <label style="display: block; margin-bottom: 8px; color: #606266; font-size: 14px;">所在校区</label>
+                        <select id="filter-campus" style="width: 100%; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 14px;">
+                            <option value="all">全部</option>
+                            <option value="花溪校区">花溪校区</option>
+                            <option value="甲秀校区">甲秀校区</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button id="apply-filter" style="padding: 8px 20px; background-color: #409EFF; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">应用筛选</button>
+                    <button id="reset-filter" style="padding: 8px 20px; background-color: #909399; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">重置筛选</button>
+                </div>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card" data-id="1" data-title="测试商品带图片" data-price="99.99">
+                    <div class="product-image">
+                        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23409EFF'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='16' fill='white'%3E测试图片%3C/text%3E%3C/svg%3E" alt="商品图片">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">测试商品带图片</h3>
+                        <div class="product-price">¥99.99</div>
+                        <div class="product-meta">
+                            <span>卖家：student1</span>
+                            <span>2025/11/3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 商品详情页面 -->
+        <div id="product-detail-page" class="page">
+            <button id="back-button" class="back-button">返回商品列表</button>
+            
+            <div class="product-detail">
+                <div class="detail-header">
+                    <div class="detail-images">
+                        <img id="detail-image" src="" alt="商品图片">
+                    </div>
+                    
+                    <div class="detail-info">
+                        <h1 id="detail-title" class="detail-title"></h1>
+                        <div id="detail-price" class="detail-price"></div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">卖家：</span>
+                            <span id="detail-seller" class="info-value"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">发布时间：</span>
+                            <span id="detail-time" class="info-value"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">分类：</span>
+                            <span id="detail-category" class="info-value"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">新旧程度：</span>
+                            <span id="detail-condition" class="info-value"></span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">所在校区：</span>
+                            <span id="detail-campus" class="info-value"></span>
+                        </div>
+                        
+                        <div class="contact-section">
+                            <h3>联系方式</h3>
+                            <div class="contact-phone">
+                                <span>📞</span>
+                                <span id="detail-phone">138****8000</span>
+                            </div>
+                            <div class="contact-desc">
+                                请在工作日10:00-18:00联系，支持校内面交
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="contact-btn">联系卖家</button>
+                            <button class="collect-btn">收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-description">
+                    <h2>商品详情</h2>
+                    <div id="detail-description" class="description-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 消息中心页面 -->
+        <div id="message-center-page" class="page">
+            <button class="back-button" id="message-center-back-button">返回商品列表</button>
+            
+            <div class="message-center-content" style="background-color: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);">
+                <h2 style="margin-bottom: 20px; font-size: 20px; color: #303133;">聊天列表</h2>
+                
+                <div class="chat-list" style="border: 1px solid #ebeef5; border-radius: 4px; overflow: hidden;">
+                    <!-- 聊天列表将动态生成 -->
+                    <div id="chat-list-container" style="max-height: 600px; overflow-y: auto;">
+                        <!-- 动态内容将在这里显示 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 个人主页（公开视图） -->
+        <div id="user-profile-page" class="user-profile-page">
+            <button class="back-button" onclick="showMainPage()">← 返回</button>
+            
+            <!-- 个人资料头部 -->
+            <div class="profile-header">
+                <div class="profile-avatar" id="profile-avatar">U</div>
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profile-name">用户名</h1>
+                    <p class="profile-meta" id="profile-meta">加入平台时间: 2023-01-01</p>
+                    <div class="profile-actions">
+                        <button class="contact-profile-btn">联系卖家</button>
+                        <button class="report-profile-btn">举报</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 信誉信息卡片 -->
+            <div class="reputation-card">
+                <h2 class="reputation-header">信誉信息</h2>
+                <div class="reputation-stats">
+                    <div class="reputation-stat">
+                        <div class="stat-value" id="stat-level">普通用户</div>
+                        <div class="stat-label">信用等级</div>
+                    </div>
+                    <div class="reputation-stat">
+                        <div class="stat-value" id="stat-transactions">0</div>
+                        <div class="stat-label">总交易数</div>
+                    </div>
+                    <div class="reputation-stat">
+                        <div class="stat-value" id="stat-rating">100%</div>
+                        <div class="stat-label">好评率</div>
+                    </div>
+                </div>
+                
+                <!-- 评价列表 -->
+                <div class="reviews-section">
+                    <h3 class="reviews-header">历史评价</h3>
+                    <div id="reviews-list">
+                        <div class="empty-profile-state">
+                            <div class="icon">💬</div>
+                            <p>暂无评价</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 在售商品 -->
+            <div class="profile-products-section">
+                <h2 class="section-title">在售商品</h2>
+                <div id="profile-products-list" class="products-grid">
+                    <div class="empty-profile-state">
+                        <div class="icon">🛒</div>
+                        <p>该用户暂无在售商品</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 个人中心（管理页面） -->
+        <div id="user-center-page" class="user-profile-page" style="display: none; position: relative;">
+            <button class="back-button" onclick="showMainPage()">← 返回</button>
+            
+            <!-- 个人中心选项卡 -->
+            <div class="user-center-tabs">
+                <div class="user-center-tab active" data-tab="sold-products">我卖出的</div>
+                <div class="user-center-tab" data-tab="bought-products">我买到的</div>
+                <div class="user-center-tab" data-tab="collections">我的收藏</div>
+                <div class="user-center-tab" data-tab="reviews">我的评价</div>
+                <div class="user-center-tab" data-tab="settings">账号设置</div>
+            </div>
+            
+            <!-- 选项卡内容区域 -->
+            <div class="user-center-content">
+                <!-- 我卖出的 -->
+                <div id="sold-products-content" class="tab-content">
+                    <div class="empty-profile-state">
+                        <div class="icon">✅</div>
+                        <p>暂无卖出的商品记录</p>
+                    </div>
+                </div>
+                
+                <!-- 我买到的 -->
+                <div id="bought-products-content" class="tab-content">
+                    <div class="empty-profile-state">
+                        <div class="icon">📦</div>
+                        <p>暂无购买的商品记录</p>
+                    </div>
+                </div>
+                
+                <!-- 我的收藏 -->
+                <div id="collections-content" class="tab-content">
+                    <div class="empty-profile-state">
+                        <div class="icon">❤️</div>
+                        <p>暂无收藏的商品</p>
+                    </div>
+                </div>
+                
+                <!-- 我的评价 -->
+                <div id="reviews-content" class="tab-content">
+                    <div class="empty-profile-state">
+                        <div class="icon">⭐</div>
+                        <p>暂无评价记录</p>
+                    </div>
+                </div>
+                
+                <!-- 账号设置 -->
+                <div id="settings-content" class="tab-content">
+                    <form class="account-settings-form">
+                        <!-- 头像上传部分 -->
+                        <div class="settings-group avatar-group">
+                            <label class="settings-label">头像</label>
+                            <div class="avatar-upload-container">
+                                <div class="avatar-preview">
+                                    <img id="avatar-preview" src="" alt="用户头像" class="avatar-image">
+                                    <div class="avatar-placeholder" id="avatar-placeholder">
+                                        <div class="avatar-icon">👤</div>
+                                        <span class="avatar-text">点击上传头像</span>
+                                    </div>
+                                </div>
+                                <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                                <button type="button" class="avatar-upload-btn" onclick="document.getElementById('avatar-upload').click()">
+                                    选择图片
+                                </button>
+                                <p class="avatar-hint">支持 JPG、PNG、GIF 格式，大小不超过 2MB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <label class="settings-label">昵称</label>
+                            <input type="text" class="settings-input" id="setting-nickname" placeholder="请输入昵称">
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">联系方式</label>
+                            <input type="text" class="settings-input" id="setting-contact" placeholder="请输入联系方式">
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">简介</label>
+                            <textarea class="settings-input" id="setting-bio" rows="4" placeholder="介绍一下自己吧"></textarea>
+                        </div>
+                        <button type="button" class="save-settings-btn" onclick="saveAccountSettings()">保存设置</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 我的商品页面 -->
+        <div id="my-products-page" class="page">
+            <button class="back-button" id="my-products-back-button">返回商品列表</button>
+            
+            <div class="my-products-page">
+                <h2>我的商品</h2>
+                
+                <div class="tab-container">
+                    <div class="tab active" data-tab="selling">在售中</div>
+                    <div class="tab" data-tab="sold">已售出</div>
+                </div>
+                
+                <div class="tab-content active" id="selling-content">
+                    <div class="product-management-grid" id="selling-products-grid">
+                        <!-- 在售商品将在这里动态显示 -->
+                        <div class="empty-state">
+                            <p>暂无在售商品</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="sold-content">
+                    <div class="product-management-grid" id="sold-products-grid">
+                        <!-- 已售出商品将在这里动态显示 -->
+                        <div class="empty-state">
+                            <p>暂无已售出商品</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发布商品页面 -->
+        <div id="publish-page" class="page">
+            <button id="publish-back-button" class="back-button">返回商品列表</button>
+            
+            <div class="publish-form">
+                <h2>发布新商品</h2>
+                
+                <div class="form-group">
+                    <label for="publish-title">商品标题：</label>
+                    <input type="text" id="publish-title" placeholder="请输入商品标题">
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-price">商品价格：</label>
+                    <input type="number" id="publish-price" step="0.01" placeholder="请输入商品价格">
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-category">商品分类：</label>
+                    <select id="publish-category">
+                        <option value="教材教辅">教材教辅</option>
+                        <option value="数码产品">数码产品</option>
+                        <option value="服饰鞋包">服饰鞋包</option>
+                        <option value="生活用品">生活用品</option>
+                        <option value="文体用品">文体用品</option>
+                        <option value="其他物品">其他物品</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-condition">新旧程度：</label>
+                    <select id="publish-condition">
+                        <option value="全新">全新</option>
+                        <option value="几乎全新">几乎全新</option>
+                        <option value="9成新">9成新</option>
+                        <option value="8成新">8成新</option>
+                        <option value="7成新">7成新</option>
+                        <option value="6成新">6成新</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-campus">所在校区：</label>
+                    <select id="publish-campus">
+                        <option value="花溪校区">花溪校区</option>
+                        <option value="甲秀校区">甲秀校区</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-contact">联系方式：</label>
+                    <input type="text" id="publish-contact" placeholder="请输入手机号码或微信号">
+                </div>
+                
+                <div class="form-group">
+                    <label for="publish-description">商品描述：</label>
+                    <textarea id="publish-description" rows="6" placeholder="请详细描述商品信息"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>商品图片：</label>
+                    <input type="file" id="publish-image" accept="image/*">
+                </div>
+                
+                <div class="form-actions">
+                    <button id="submit-publish" class="publish-btn">确认发布</button>
+                    <button id="cancel-publish" class="cancel-btn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 收藏商品列表 - 从localStorage加载或初始化为空数组
+        let collections = JSON.parse(localStorage.getItem('userCollections')) || [];
+        
+        // 商品数据 - 包含状态信息、新旧程度和校区信息
+        // 从localStorage读取商品数据，如果没有则使用默认数据
+        let products = JSON.parse(localStorage.getItem('products')) || {
+            1: {
+                id: 1,
+                title: "测试商品带图片",
+                price: "99.99",
+                seller: "student1",
+                time: "2025/11/3 20:09:18",
+                category: "其他物品",
+                condition: "全新",
+                campus: "北校区",
+                image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23409EFF'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='24' fill='white'%3E测试图片%3C/text%3E%3C/svg%3E",
+                description: "这是一个测试商品，用于展示商品详情页面。\n\n商品描述信息可以包含多行文本，展示商品的详细情况。\n\n- 商品状态：全新\n- 商品规格：标准规格\n- 交易方式：校内面交\n\n有兴趣的同学可以直接联系卖家。",
+                status: 'selling' // 新增：商品状态，'selling' 表示在售中，'sold' 表示已售出
+            },
+            2: {
+                id: 2,
+                title: "二手笔记本电脑",
+                price: "2500.00",
+                seller: "student2",
+                time: "2025/11/2 15:30:20",
+                category: "数码产品",
+                condition: "9成新",
+                campus: "南校区",
+                image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2367c23a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='24' fill='white'%3E笔记本电脑%3C/text%3E%3C/svg%3E",
+                description: "联想ThinkPad X1 Carbon，i5处理器，8G内存，256G固态硬盘，9成新，使用一年，无磕碰划痕。",
+                status: 'selling'
+            },
+            3: {
+                id: 3,
+                title: "高等数学教材（上、下册）",
+                price: "60.00",
+                seller: "student3",
+                time: "2025/11/4 09:15:10",
+                category: "教材教辅",
+                condition: "8成新",
+                campus: "西校区",
+                image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e6a23c'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='20' fill='white'%3E数学教材%3C/text%3E%3C/svg%3E",
+                description: "高等数学教材上下册，同济大学版，有少量笔记，保存完好。",
+                status: 'selling'
+            },
+            4: {
+                id: 4,
+                title: "运动背包",
+                price: "80.00",
+                seller: "student4",
+                time: "2025/11/1 14:20:30",
+                category: "服饰鞋包",
+                condition: "几乎全新",
+                campus: "东校区",
+                image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23f56c6c'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='24' fill='white'%3E运动背包%3C/text%3E%3C/svg%3E",
+                description: "耐克运动背包，容量大，适合运动或日常使用，仅试用一次。",
+                status: 'selling'
+            },
+            5: {
+                id: 5,
+                title: "英语四级词汇书",
+                price: "30.00",
+                seller: "student5",
+                time: "2025/11/5 10:05:45",
+                category: "教材教辅",
+                condition: "7成新",
+                campus: "北校区",
+                image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23909399'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='22' fill='white'%3E英语词汇书%3C/text%3E%3C/svg%3E",
+                description: "新东方英语四级词汇书，有重点标记，帮助快速记忆单词。",
+                status: 'selling'
+            }
+        };
+        
+        // 模拟聊天会话数据
+        const chatSessions = [
+            {
+                id: 1,
+                sellerName: 'student1',
+                productTitle: '测试商品带图片',
+                productId: 1,
+                lastMessage: '你好，这个商品还在出售吗？',
+                lastMessageTime: '10:30',
+                unreadCount: 2,
+                avatar: 'S'
+            },
+            {
+                id: 2,
+                sellerName: 'student2',
+                productTitle: '二手笔记本电脑',
+                productId: 2,
+                lastMessage: '这个价格可以再优惠一点吗？',
+                lastMessageTime: '昨天',
+                unreadCount: 0,
+                avatar: 'T'
+            }
+        ];
+        
+        // 获取当前用户名（模拟）
+        function getCurrentUsername() {
+            return localStorage.getItem('user') || '当前用户';
+        }
+        
+        // 获取DOM元素
+        const listPage = document.getElementById('product-list-page');
+        const detailPage = document.getElementById('product-detail-page');
+        const myProductsPage = document.getElementById('my-products-page');
+        const messageCenterPage = document.getElementById('message-center-page');
+        const publishPage = document.getElementById('publish-page');
+        const productCards = document.querySelectorAll('.product-card');
+        const backButton = document.getElementById('back-button');
+        const messageCenterBtn = document.getElementById('message-center-btn');
+        const messageCenterBackButton = document.getElementById('message-center-back-button');
+        const chatListContainer = document.getElementById('chat-list-container');
+        
+        // 筛选相关DOM元素
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const minPriceInput = document.getElementById('min-price');
+        const maxPriceInput = document.getElementById('max-price');
+        const conditionSelect = document.getElementById('filter-condition');
+        const timeSelect = document.getElementById('filter-time');
+        const campusSelect = document.getElementById('filter-campus');
+        const applyFilterBtn = document.getElementById('apply-filter');
+        const resetFilterBtn = document.getElementById('reset-filter');
+        
+        // 商品卡片点击事件
+        productCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const productId = card.getAttribute('data-id');
+                showProductDetail(productId);
+            });
+        });
+        
+        // 我的商品按钮点击事件
+        document.getElementById('my-products-btn').addEventListener('click', showMyProductsPage);
+document.getElementById('user-center-btn').addEventListener('click', showUserCenter);
+        
+        // 我的商品页面返回按钮点击事件
+        document.getElementById('my-products-back-button').addEventListener('click', showProductList);
+        
+        // 选项卡切换事件
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // 移除所有活动状态
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // 添加当前选项卡的活动状态
+                tab.classList.add('active');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+                
+                // 刷新当前选项卡的商品列表
+                refreshMyProductsList();
+            });
+        });
+        
+        // 确保页面加载时显示正确的页面
+        // 实现返回主页面功能
+        function showMainPage() {
+            console.log('返回主页面');
+            
+            // 获取所有相关页面元素
+            const userCenterPage = document.getElementById('user-center-page');
+            const profilePage = document.getElementById('user-profile-page');
+            const publishPage = document.getElementById('publish-page');
+            const detailPage = document.getElementById('product-detail-page');
+            const myProductsPage = document.getElementById('my-products-page');
+            const messageCenterPage = document.getElementById('message-center-page');
+            const listPage = document.getElementById('product-list-page');
+            const mainPage = document.getElementById('main-page');
+            
+            // 重置所有页面的display属性和zIndex
+            const allPages = document.querySelectorAll('.page, .user-profile-page');
+            allPages.forEach(page => {
+                // 重置所有页面的样式
+                page.style.display = ''; // 恢复默认显示
+                page.style.zIndex = ''; // 恢复默认层级
+                page.classList.remove('active'); // 移除active类
+            });
+            
+            // 特别重置主页面
+            if (mainPage) {
+                mainPage.style.display = 'block';
+                mainPage.classList.remove('active');
+            }
+            
+            // 隐藏个人中心页面（移除active类并重置样式）
+            if (userCenterPage) {
+                userCenterPage.classList.remove('active');
+                userCenterPage.style.display = 'none';
+                userCenterPage.style.zIndex = '';
+            }
+            
+            // 显示商品列表页面
+            if (listPage) {
+                listPage.classList.add('active');
+            }
+            
+            console.log('主页面已显示');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // 检查登录状态
+            checkLoginStatus();
+            
+            // 显示用户信息
+            displayUserInfo();
+            
+            // 显示商品列表页面
+            showProductList();
+        });
+        
+        // 返回按钮点击事件
+        backButton.addEventListener('click', () => {
+            showProductList();
+        });
+        
+        // 显示商品详情
+        function showProductDetail(productId) {
+            const product = products[productId];
+            if (!product) return;
+            
+            // 检查商品状态，只有在售中的商品才能查看详情
+            if (product.status !== 'selling') {
+                alert('该商品已下架或删除，无法查看详情');
+                showProductList();
+                return;
+            }
+            
+            // 存储当前商品ID到详情页元素，用于联系卖家功能
+            detailPage.setAttribute('data-product-id', productId);
+            
+            // 更新详情页数据
+            document.getElementById('detail-title').textContent = product.title;
+            document.getElementById('detail-price').textContent = '¥' + product.price;
+            document.getElementById('detail-seller').textContent = product.seller;
+            document.getElementById('detail-time').textContent = product.time;
+            document.getElementById('detail-category').textContent = product.category;
+            // 显示新旧程度（如果存在）
+            const detailCondition = document.getElementById('detail-condition');
+            if (detailCondition && product.condition) {
+                detailCondition.textContent = product.condition;
+            }
+            
+            // 显示所在校区（如果存在）
+            const detailCampus = document.getElementById('detail-campus');
+            if (detailCampus) {
+                detailCampus.textContent = product.campus || '未指定';
+            }
+            // 显示联系方式（如果存在）
+            const detailPhone = document.getElementById('detail-phone');
+            if (detailPhone && product.contact) {
+                detailPhone.textContent = product.contact;
+            }
+            document.getElementById('detail-image').src = product.image;
+            document.getElementById('detail-description').textContent = product.description;
+            
+            // 更新收藏按钮状态
+            updateCollectButtonStatus(productId);
+            
+            // 切换页面显示
+            listPage.classList.remove('active');
+            detailPage.classList.add('active');
+        }
+        
+        // 显示我的商品页面
+        function showMyProductsPage() {
+            listPage.classList.remove('active');
+            detailPage.classList.remove('active');
+            publishPage.classList.remove('active');
+            myProductsPage.classList.add('active');
+            
+            // 明确隐藏个人中心页面
+            const userCenterPage = document.getElementById('user-center-page');
+            if (userCenterPage) {
+                userCenterPage.style.display = 'none';
+                userCenterPage.style.zIndex = '';
+                userCenterPage.classList.remove('active');
+            }
+            
+            // 刷新我的商品列表
+            refreshMyProductsList();
+        }
+        
+        // 显示商品列表
+        function showProductList() {
+            detailPage.classList.remove('active');
+            listPage.classList.add('active');
+        }
+        
+        // 商品筛选功能
+        let currentFilters = {
+            category: 'all',
+            minPrice: null,
+            maxPrice: null,
+            condition: 'all',
+            time: 'all',
+            campus: 'all'
+        };
+        
+        // 分类按钮点击事件处理
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                
+                // 更新按钮样式
+                categoryBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.backgroundColor = 'white';
+                    b.style.color = '#606266';
+                });
+                btn.classList.add('active');
+                btn.style.backgroundColor = '#409EFF';
+                btn.style.color = 'white';
+                
+                // 更新当前筛选条件
+                currentFilters.category = category;
+                
+                // 应用筛选
+                applyFilters();
+            });
+        });
+        
+        // 检查商品是否符合发布时间筛选条件
+        function isTimeMatch(productTime, timeFilter) {
+            if (timeFilter === 'all') return true;
+            
+            const productDate = new Date(productTime);
+            const now = new Date();
+            const diffTime = Math.abs(now - productDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            switch(timeFilter) {
+                case 'today':
+                    // 检查是否是今天
+                    return productDate.toDateString() === now.toDateString();
+                case 'week':
+                    return diffDays <= 7;
+                case 'month':
+                    return diffDays <= 30;
+                case 'year':
+                    return diffDays <= 365;
+                default:
+                    return true;
+            }
+        }
+        
+        // 应用所有筛选条件
+        function applyFilters() {
+            const productGrid = document.querySelector('.product-grid');
+            productGrid.innerHTML = '';
+            
+            let hasResults = false;
+            
+            for (const id in products) {
+                const product = products[id];
+                
+                // 检查商品状态
+                if (product.status !== 'selling') continue;
+                
+                // 应用分类筛选
+                if (currentFilters.category !== 'all' && product.category !== currentFilters.category) {
+                    continue;
+                }
+                
+                // 应用价格筛选
+                const productPrice = parseFloat(product.price);
+                if (currentFilters.minPrice !== null && productPrice < currentFilters.minPrice) {
+                    continue;
+                }
+                if (currentFilters.maxPrice !== null && productPrice > currentFilters.maxPrice) {
+                    continue;
+                }
+                
+                // 应用新旧程度筛选
+                if (currentFilters.condition !== 'all' && (!product.condition || product.condition !== currentFilters.condition)) {
+                    continue;
+                }
+                
+                // 应用时间筛选
+                if (!isTimeMatch(product.time, currentFilters.time)) {
+                    continue;
+                }
+                
+                // 应用校区筛选
+                if (currentFilters.campus !== 'all' && (!product.campus || product.campus !== currentFilters.campus)) {
+                    continue;
+                }
+                
+                // 创建并添加商品卡片
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.setAttribute('data-id', product.id);
+                card.setAttribute('data-title', product.title);
+                card.setAttribute('data-price', product.price);
+                
+                // 截取用于显示的短标题
+                const displayTitle = product.title.length > 20 ? product.title.substring(0, 20) + '...' : product.title;
+                
+                // 设置卡片内容
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.title}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${displayTitle}</h3>
+                        <div class="product-price">¥${product.price}</div>
+                        <div class="product-meta">
+                            <span>卖家：${product.seller}</span>
+                            <span>${product.time.split(' ')[0]}</span>
+                        </div>
+                        <div class="product-tags" style="display: flex; gap: 5px; margin-top: 8px; font-size: 12px;">
+                            <span style="color: #67c23a; background-color: #f0f9ff; padding: 2px 6px; border-radius: 10px;">${product.category}</span>
+                            <span style="color: #e6a23c; background-color: #fdf6ec; padding: 2px 6px; border-radius: 10px;">${product.condition || '未标注'}</span>
+                            <span style="color: #409EFF; background-color: #ecf5ff; padding: 2px 6px; border-radius: 10px;">${product.campus || '未标注'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击事件
+                card.addEventListener('click', () => {
+                    showProductDetail(product.id);
+                });
+                
+                productGrid.appendChild(card);
+                hasResults = true;
+            }
+            
+            // 如果没有找到符合条件的商品，显示提示信息
+            if (!hasResults) {
+                const noResult = document.createElement('div');
+                noResult.className = 'no-search-result';
+                noResult.style.textAlign = 'center';
+                noResult.style.padding = '50px 20px';
+                noResult.style.color = '#909399';
+                noResult.textContent = '未找到符合条件的商品';
+                productGrid.appendChild(noResult);
+            }
+        }
+        
+        // 应用筛选按钮点击事件
+        applyFilterBtn.addEventListener('click', () => {
+            // 获取并更新筛选条件
+            currentFilters.minPrice = minPriceInput.value ? parseFloat(minPriceInput.value) : null;
+            currentFilters.maxPrice = maxPriceInput.value ? parseFloat(maxPriceInput.value) : null;
+            currentFilters.condition = conditionSelect.value;
+            currentFilters.time = timeSelect.value;
+            currentFilters.campus = campusSelect.value;
+            
+            // 应用筛选
+            applyFilters();
+        });
+        
+        // 重置筛选按钮点击事件
+        resetFilterBtn.addEventListener('click', () => {
+            // 重置输入框和选择器
+            minPriceInput.value = '';
+            maxPriceInput.value = '';
+            conditionSelect.value = 'all';
+            timeSelect.value = 'all';
+            campusSelect.value = 'all';
+            
+            // 重置分类按钮样式
+            categoryBtns.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.backgroundColor = 'white';
+                btn.style.color = '#606266';
+            });
+            const allBtn = document.querySelector('.category-btn[data-category="all"]');
+            if (allBtn) {
+                allBtn.classList.add('active');
+                allBtn.style.backgroundColor = '#409EFF';
+                allBtn.style.color = 'white';
+            }
+            
+            // 重置当前筛选条件
+            currentFilters = {
+                category: 'all',
+                minPrice: null,
+                maxPrice: null,
+                condition: 'all',
+                time: 'all',
+                campus: 'all'
+            };
+            
+            // 重新渲染所有商品
+            const productGrid = document.querySelector('.product-grid');
+            productGrid.innerHTML = '';
+            renderAllProducts();
+        });
+        
+        // 更新发布商品页面的分类选项
+        function updatePublishFormCategories() {
+            const publishCategorySelect = document.getElementById('publish-category');
+            const editCategorySelect = document.getElementById('edit-category');
+            
+            if (publishCategorySelect && editCategorySelect) {
+                const categories = ['教材教辅', '数码产品', '服饰鞋包', '生活用品', '文体用品', '其他物品'];
+                
+                // 清空现有选项（保留默认选项）
+                while (publishCategorySelect.options.length > 1) {
+                    publishCategorySelect.remove(1);
+                }
+                while (editCategorySelect.options.length > 1) {
+                    editCategorySelect.remove(1);
+                }
+                
+                // 添加新选项
+                categories.forEach(category => {
+                    const publishOption = document.createElement('option');
+                    publishOption.value = category;
+                    publishOption.textContent = category;
+                    publishCategorySelect.appendChild(publishOption);
+                    
+                    const editOption = document.createElement('option');
+                    editOption.value = category;
+                    editOption.textContent = category;
+                    editCategorySelect.appendChild(editOption);
+                });
+            }
+        }
+        
+        // 搜索功能实现
+        function initSearchFunction() {
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            const productGrid = document.querySelector('.product-grid');
+            
+            // 创建返回主页面按钮
+            function createBackToMainButton() {
+                // 检查是否已存在返回按钮
+                let backButton = document.querySelector('.back-to-main-btn');
+                if (backButton) {
+                    return backButton;
+                }
+                
+                backButton = document.createElement('button');
+                backButton.className = 'back-to-main-btn';
+                backButton.textContent = '返回主页面';
+                backButton.style.margin = '20px auto';
+                backButton.style.display = 'block';
+                backButton.style.padding = '10px 20px';
+                backButton.style.backgroundColor = '#1677ff';
+                backButton.style.color = 'white';
+                backButton.style.border = 'none';
+                backButton.style.borderRadius = '4px';
+                backButton.style.cursor = 'pointer';
+                backButton.style.fontSize = '16px';
+                
+                // 添加点击事件，重置搜索并显示所有商品
+                backButton.addEventListener('click', () => {
+                    searchInput.value = '';
+                    renderAllProducts();
+                    // 移除返回按钮
+                    if (backButton.parentNode) {
+                        backButton.parentNode.removeChild(backButton);
+                    }
+                });
+                
+                // 添加悬停效果
+                backButton.addEventListener('mouseover', () => {
+                    backButton.style.backgroundColor = '#4096ff';
+                });
+                
+                backButton.addEventListener('mouseout', () => {
+                    backButton.style.backgroundColor = '#1677ff';
+                });
+                
+                return backButton;
+            }
+            
+            // 搜索功能核心逻辑
+            function performSearch(keyword) {
+                // 清除现有商品卡片
+                productGrid.innerHTML = '';
+                
+                // 如果没有关键词，显示所有商品
+                if (!keyword.trim()) {
+                    renderAllProducts();
+                    // 移除返回按钮（如果存在）
+                    const existingButton = document.querySelector('.back-to-main-btn');
+                    if (existingButton && existingButton.parentNode) {
+                        existingButton.parentNode.removeChild(existingButton);
+                    }
+                    return;
+                }
+                
+                // 搜索商品
+                const lowerKeyword = keyword.toLowerCase();
+                let foundProducts = false;
+                
+                for (const id in products) {
+                    const product = products[id];
+                    // 只搜索在售中的商品
+                    if (product.status !== 'selling') continue;
+                    
+                    // 在标题和描述中搜索关键词
+                    if (product.title.toLowerCase().includes(lowerKeyword) || 
+                        (product.description && product.description.toLowerCase().includes(lowerKeyword))) {
+                        
+                        // 创建并添加商品卡片
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        card.setAttribute('data-id', product.id);
+                        card.setAttribute('data-title', product.title);
+                        card.setAttribute('data-price', product.price);
+                        
+                        // 截取用于显示的短标题
+                        const displayTitle = product.title.length > 20 ? product.title.substring(0, 20) + '...' : product.title;
+                        
+                        // 设置卡片内容
+                        card.innerHTML = `
+                            <div class="product-image">
+                                <img src="${product.image}" alt="${product.title}">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">${displayTitle}</h3>
+                                <div class="product-price">¥${product.price}</div>
+                                <div class="product-meta">
+                                    <span>卖家：${product.seller}</span>
+                                    <span>${product.time.split(' ')[0]}</span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        // 添加点击事件
+                        card.addEventListener('click', () => {
+                            showProductDetail(product.id);
+                        });
+                        
+                        productGrid.appendChild(card);
+                        foundProducts = true;
+                    }
+                }
+                
+                // 如果没有找到商品，显示提示信息
+                if (!foundProducts) {
+                    const noResult = document.createElement('div');
+                    noResult.className = 'no-search-result';
+                    noResult.style.textAlign = 'center';
+                    noResult.style.padding = '50px 20px';
+                    noResult.style.color = '#909399';
+                    noResult.textContent = `未找到包含"${keyword}"的商品`;
+                    productGrid.appendChild(noResult);
+                }
+                
+                // 搜索后添加返回主页面按钮
+                const backButton = createBackToMainButton();
+                productGrid.parentNode.insertBefore(backButton, productGrid.nextSibling);
+            }
+            
+            // 渲染所有商品
+            function renderAllProducts() {
+                // 清除现有商品卡片，避免重复显示
+                productGrid.innerHTML = '';
+                
+                for (const id in products) {
+                    const product = products[id];
+                    // 只显示在售中的商品
+                    if (product.status !== 'selling') continue;
+                    // 创建并添加商品卡片
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.setAttribute('data-id', product.id);
+                    card.setAttribute('data-title', product.title);
+                    card.setAttribute('data-price', product.price);
+                    
+                    // 截取用于显示的短标题
+                    const displayTitle = product.title.length > 20 ? product.title.substring(0, 20) + '...' : product.title;
+                    
+                    // 设置卡片内容
+                    card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.title}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${displayTitle}</h3>
+                            <div class="product-price">¥${product.price}</div>
+                            <div class="product-meta">
+                                <span>卖家：${product.seller}</span>
+                                <span>${product.time.split(' ')[0]}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 添加点击事件
+                    card.addEventListener('click', () => {
+                        showProductDetail(product.id);
+                    });
+                    
+                    productGrid.appendChild(card);
+                }
+            }
+            
+            // 为搜索按钮添加点击事件
+            searchButton.addEventListener('click', () => {
+                const keyword = searchInput.value;
+                performSearch(keyword);
+            });
+            
+            // 为输入框添加回车事件
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const keyword = searchInput.value;
+                    performSearch(keyword);
+                }
+            });
+            
+            // 初始化时渲染所有商品
+            renderAllProducts();
+        }
+        
+        // 渲染聊天列表
+        function renderChatList() {
+            chatListContainer.innerHTML = '';
+            
+            // 如果没有聊天会话，显示空状态
+            if (chatSessions.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.style.textAlign = 'center';
+                emptyState.style.padding = '60px 20px';
+                emptyState.style.color = '#909399';
+                emptyState.innerHTML = `
+                    <p style="font-size: 16px;">暂无聊天消息</p>
+                    <p style="font-size: 14px; margin-top: 8px;">浏览商品并联系卖家开始聊天吧</p>
+                `;
+                chatListContainer.appendChild(emptyState);
+                return;
+            }
+            
+            // 渲染聊天会话列表
+            chatSessions.forEach(session => {
+                const sessionItem = document.createElement('div');
+                sessionItem.className = 'chat-session-item';
+                sessionItem.style.display = 'flex';
+                sessionItem.style.padding = '16px';
+                sessionItem.style.borderBottom = '1px solid #f0f2f5';
+                sessionItem.style.cursor = 'pointer';
+                sessionItem.style.transition = 'background-color 0.2s';
+                
+                // 鼠标悬停效果
+                sessionItem.onmouseenter = function() {
+                    this.style.backgroundColor = '#f5f7fa';
+                };
+                sessionItem.onmouseleave = function() {
+                    this.style.backgroundColor = 'white';
+                };
+                
+                // 创建头像
+                const avatar = document.createElement('div');
+                avatar.style.width = '50px';
+                avatar.style.height = '50px';
+                avatar.style.borderRadius = '50%';
+                avatar.style.backgroundColor = '#409eff';
+                avatar.style.display = 'flex';
+                avatar.style.alignItems = 'center';
+                avatar.style.justifyContent = 'center';
+                avatar.style.marginRight = '16px';
+                avatar.style.color = 'white';
+                avatar.style.fontSize = '18px';
+                avatar.style.fontWeight = 'bold';
+                // 使用文本作为头像，确保不显示图片
+                avatar.textContent = session.avatar ? session.avatar.toString().charAt(0).toUpperCase() : '?';
+                
+                // 创建会话内容区域
+                const contentArea = document.createElement('div');
+                contentArea.style.flex = '1';
+                contentArea.style.display = 'flex';
+                contentArea.style.flexDirection = 'column';
+                
+                // 创建头部信息（卖家和时间）
+                const header = document.createElement('div');
+                header.style.display = 'flex';
+                header.style.justifyContent = 'space-between';
+                header.style.alignItems = 'center';
+                header.style.marginBottom = '6px';
+                
+                const sellerInfo = document.createElement('div');
+                sellerInfo.style.display = 'flex';
+                sellerInfo.style.alignItems = 'center';
+                
+                const sellerName = document.createElement('span');
+                sellerName.style.fontWeight = '500';
+                sellerName.style.color = '#303133';
+                sellerName.style.marginRight = '8px';
+                sellerName.textContent = session.sellerName;
+                
+                const productTitle = document.createElement('span');
+                productTitle.style.fontSize = '12px';
+                productTitle.style.color = '#909399';
+                productTitle.textContent = session.productTitle;
+                
+                sellerInfo.appendChild(sellerName);
+                sellerInfo.appendChild(productTitle);
+                
+                const timeSpan = document.createElement('span');
+                timeSpan.style.fontSize = '12px';
+                timeSpan.style.color = '#909399';
+                timeSpan.textContent = session.lastMessageTime;
+                
+                header.appendChild(sellerInfo);
+                header.appendChild(timeSpan);
+                
+                // 创建消息内容
+                const messageContent = document.createElement('div');
+                messageContent.style.display = 'flex';
+                messageContent.style.justifyContent = 'space-between';
+                messageContent.style.alignItems = 'center';
+                
+                const messageText = document.createElement('span');
+                messageText.style.fontSize = '14px';
+                messageText.style.color = '#606266';
+                messageText.style.whiteSpace = 'nowrap';
+                messageText.style.overflow = 'hidden';
+                messageText.style.textOverflow = 'ellipsis';
+                messageText.style.maxWidth = 'calc(100% - 40px)';
+                messageText.textContent = session.lastMessage;
+                
+                // 创建未读消息数
+                const unreadBadge = document.createElement('span');
+                if (session.unreadCount > 0) {
+                    unreadBadge.style.backgroundColor = '#f56c6c';
+                    unreadBadge.style.color = 'white';
+                    unreadBadge.style.fontSize = '12px';
+                    unreadBadge.style.padding = '2px 6px';
+                    unreadBadge.style.borderRadius = '10px';
+                    unreadBadge.style.minWidth = '20px';
+                    unreadBadge.style.textAlign = 'center';
+                    unreadBadge.textContent = session.unreadCount;
+                }
+                
+                messageContent.appendChild(messageText);
+                if (session.unreadCount > 0) {
+                    messageContent.appendChild(unreadBadge);
+                }
+                
+                // 组装会话项
+                contentArea.appendChild(header);
+                contentArea.appendChild(messageContent);
+                sessionItem.appendChild(avatar);
+                sessionItem.appendChild(contentArea);
+                
+                // 添加点击事件，点击会话打开聊天窗口
+                sessionItem.addEventListener('click', () => {
+                    // 找到对应的商品信息
+                    let product = products[session.productId];
+                    if (!product) {
+                        // 如果找不到商品，创建一个临时商品对象
+                        product = {
+                            id: session.productId,
+                            seller: session.sellerName,
+                            title: session.productTitle
+                        };
+                    }
+                    // 标记消息为已读
+                    session.unreadCount = 0;
+                    updateUnreadCount();
+                    renderChatList();
+                    // 打开聊天窗口
+                    createChatWindow(product);
+                });
+                
+                chatListContainer.appendChild(sessionItem);
+            });
+        }
+        
+        // 更新未读消息总数
+        function updateUnreadCount() {
+            const unreadCountElement = document.getElementById('unread-count');
+            const totalUnread = chatSessions.reduce((sum, session) => sum + session.unreadCount, 0);
+            
+            if (totalUnread > 0) {
+                unreadCountElement.textContent = totalUnread > 99 ? '99+' : totalUnread;
+                unreadCountElement.style.display = 'inline';
+            } else {
+                unreadCountElement.style.display = 'none';
+            }
+        }
+        
+        // 显示消息中心页面
+        function showMessageCenter() {
+            listPage.classList.remove('active');
+            detailPage.classList.remove('active');
+            myProductsPage.classList.remove('active');
+            publishPage.classList.remove('active');
+            messageCenterPage.classList.add('active');
+            
+            // 明确隐藏个人中心页面
+            const userCenterPage = document.getElementById('user-center-page');
+            if (userCenterPage) {
+                userCenterPage.style.display = 'none';
+                userCenterPage.style.zIndex = '';
+                userCenterPage.classList.remove('active');
+            }
+            
+            // 渲染聊天列表
+            renderChatList();
+        }
+        
+        // 消息中心按钮点击事件
+        messageCenterBtn.addEventListener('click', showMessageCenter);
+        
+        // 消息中心返回按钮点击事件
+        messageCenterBackButton.addEventListener('click', () => {
+            messageCenterPage.classList.remove('active');
+            listPage.classList.add('active');
+        });
+        
+        // 初始化搜索功能
+        initSearchFunction();
+        
+        // 初始化时更新未读消息数
+        updateUnreadCount();
+        
+        // 创建聊天窗口函数
+        function createChatWindow(product) {
+            // 检查聊天窗口是否已存在
+            let chatWindow = document.getElementById('chat-window');
+            if (chatWindow) {
+                chatWindow.style.display = 'block';
+                return;
+            }
+            
+            // 创建聊天窗口容器
+            chatWindow = document.createElement('div');
+            chatWindow.id = 'chat-window';
+            chatWindow.style.position = 'fixed';
+            chatWindow.style.bottom = '20px';
+            chatWindow.style.right = '20px';
+            chatWindow.style.width = '380px';
+            chatWindow.style.height = '500px';
+            chatWindow.style.backgroundColor = 'white';
+            chatWindow.style.border = '1px solid #e4e7ed';
+            chatWindow.style.borderRadius = '8px';
+            chatWindow.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            chatWindow.style.zIndex = '1000';
+            chatWindow.style.display = 'flex';
+            chatWindow.style.flexDirection = 'column';
+            chatWindow.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+            
+            // 创建聊天头部
+            const chatHeader = document.createElement('div');
+            chatHeader.style.display = 'flex';
+            chatHeader.style.alignItems = 'center';
+            chatHeader.style.justifyContent = 'space-between';
+            chatHeader.style.padding = '12px 16px';
+            chatHeader.style.backgroundColor = '#f5f7fa';
+            chatHeader.style.borderBottom = '1px solid #e4e7ed';
+            chatHeader.style.borderRadius = '8px 8px 0 0';
+            
+            // 头部标题
+            const headerTitle = document.createElement('div');
+            headerTitle.style.display = 'flex';
+            headerTitle.style.alignItems = 'center';
+            
+            const avatar = document.createElement('div');
+            avatar.style.width = '36px';
+            avatar.style.height = '36px';
+            avatar.style.borderRadius = '50%';
+            avatar.style.backgroundColor = '#409eff';
+            avatar.style.display = 'flex';
+            avatar.style.alignItems = 'center';
+            avatar.style.justifyContent = 'center';
+            avatar.style.marginRight = '12px';
+            avatar.style.color = 'white';
+            avatar.style.fontWeight = 'bold';
+            avatar.textContent = product.seller.charAt(0);
+            
+            const titleInfo = document.createElement('div');
+            titleInfo.innerHTML = `<div style="font-weight: 500; margin-bottom: 2px;">${product.seller}</div><div style="font-size: 12px; color: #606266;">${product.title}</div>`;
+            
+            headerTitle.appendChild(avatar);
+            headerTitle.appendChild(titleInfo);
+            
+            // 关闭按钮
+            const closeButton = document.createElement('button');
+            closeButton.textContent = '×';
+            closeButton.style.width = '28px';
+            closeButton.style.height = '28px';
+            closeButton.style.border = 'none';
+            closeButton.style.backgroundColor = 'transparent';
+            closeButton.style.fontSize = '24px';
+            closeButton.style.color = '#909399';
+            closeButton.style.cursor = 'pointer';
+            closeButton.style.borderRadius = '4px';
+            closeButton.onmouseover = function() {
+                this.style.backgroundColor = '#ecf5ff';
+                this.style.color = '#409eff';
+            };
+            closeButton.onmouseout = function() {
+                this.style.backgroundColor = 'transparent';
+                this.style.color = '#909399';
+            };
+            closeButton.onclick = function() {
+                chatWindow.style.display = 'none';
+            };
+            
+            chatHeader.appendChild(headerTitle);
+            chatHeader.appendChild(closeButton);
+            
+            // 创建聊天内容区域
+            const chatContent = document.createElement('div');
+            chatContent.id = 'chat-content';
+            chatContent.style.flex = '1';
+            chatContent.style.padding = '16px';
+            chatContent.style.overflowY = 'auto';
+            chatContent.style.backgroundColor = '#fafafa';
+            
+            // 添加欢迎消息
+            const welcomeMessage = document.createElement('div');
+            welcomeMessage.style.display = 'flex';
+            welcomeMessage.style.justifyContent = 'center';
+            welcomeMessage.style.marginBottom = '16px';
+            
+            const welcomeText = document.createElement('span');
+            welcomeText.textContent = `开始和 ${product.seller} 聊天吧！`;
+            welcomeText.style.fontSize = '12px';
+            welcomeText.style.color = '#909399';
+            welcomeText.style.backgroundColor = '#f0f2f5';
+            welcomeText.style.padding = '4px 12px';
+            welcomeText.style.borderRadius = '12px';
+            
+            welcomeMessage.appendChild(welcomeText);
+            chatContent.appendChild(welcomeMessage);
+            
+            // 创建聊天输入区域
+            const chatInputArea = document.createElement('div');
+            chatInputArea.style.padding = '12px 16px';
+            chatInputArea.style.backgroundColor = 'white';
+            chatInputArea.style.borderTop = '1px solid #e4e7ed';
+            
+            // 输入框
+            const messageInput = document.createElement('textarea');
+            messageInput.id = 'message-input';
+            messageInput.placeholder = '请输入消息...';
+            messageInput.style.width = '100%';
+            messageInput.style.minHeight = '60px';
+            messageInput.style.maxHeight = '120px';
+            messageInput.style.padding = '8px 12px';
+            messageInput.style.border = '1px solid #dcdfe6';
+            messageInput.style.borderRadius = '4px';
+            messageInput.style.resize = 'vertical';
+            messageInput.style.fontSize = '14px';
+            messageInput.style.lineHeight = '1.5';
+            messageInput.style.boxSizing = 'border-box';
+            messageInput.onfocus = function() {
+                this.style.borderColor = '#409eff';
+                this.style.outline = 'none';
+            };
+            messageInput.onblur = function() {
+                this.style.borderColor = '#dcdfe6';
+            };
+            
+            // 发送按钮容器
+            const sendButtonContainer = document.createElement('div');
+            sendButtonContainer.style.display = 'flex';
+            sendButtonContainer.style.justifyContent = 'flex-end';
+            sendButtonContainer.style.marginTop = '8px';
+            
+            // 发送按钮
+            const sendButton = document.createElement('button');
+            sendButton.textContent = '发送';
+            sendButton.style.padding = '6px 16px';
+            sendButton.style.backgroundColor = '#409eff';
+            sendButton.style.color = 'white';
+            sendButton.style.border = 'none';
+            sendButton.style.borderRadius = '4px';
+            sendButton.style.cursor = 'pointer';
+            sendButton.style.fontSize = '14px';
+            sendButton.onmouseover = function() {
+                this.style.backgroundColor = '#66b1ff';
+            };
+            sendButton.onmouseout = function() {
+                this.style.backgroundColor = '#409eff';
+            };
+            
+            // 发送消息功能
+            function sendMessage() {
+                const messageText = messageInput.value.trim();
+                if (!messageText) return;
+                
+                // 创建发送消息元素
+                const messageElement = document.createElement('div');
+                messageElement.style.display = 'flex';
+                messageElement.style.justifyContent = 'flex-end';
+                messageElement.style.marginBottom = '12px';
+                
+                const messageBubble = document.createElement('div');
+                messageBubble.style.maxWidth = '70%';
+                messageBubble.style.padding = '8px 12px';
+                messageBubble.style.backgroundColor = '#409eff';
+                messageBubble.style.color = 'white';
+                messageBubble.style.borderRadius = '8px 8px 0 8px';
+                messageBubble.style.wordWrap = 'break-word';
+                messageBubble.textContent = messageText;
+                
+                messageElement.appendChild(messageBubble);
+                chatContent.appendChild(messageElement);
+                
+                // 清空输入框
+                messageInput.value = '';
+                
+                // 滚动到底部
+                chatContent.scrollTop = chatContent.scrollHeight;
+                
+                // 模拟卖家回复（可选）
+                setTimeout(() => {
+                    const replyElement = document.createElement('div');
+                    replyElement.style.display = 'flex';
+                    replyElement.style.justifyContent = 'flex-start';
+                    replyElement.style.marginBottom = '12px';
+                    
+                    const replyAvatar = document.createElement('div');
+                    replyAvatar.style.width = '32px';
+                    replyAvatar.style.height = '32px';
+                    replyAvatar.style.borderRadius = '50%';
+                    replyAvatar.style.backgroundColor = '#409eff';
+                    replyAvatar.style.display = 'flex';
+                    replyAvatar.style.alignItems = 'center';
+                    replyAvatar.style.justifyContent = 'center';
+                    replyAvatar.style.marginRight = '8px';
+                    replyAvatar.style.color = 'white';
+                    replyAvatar.style.fontSize = '14px';
+                    replyAvatar.style.fontWeight = 'bold';
+                    replyAvatar.textContent = product.seller.charAt(0);
+                    
+                    const replyBubble = document.createElement('div');
+                    replyBubble.style.maxWidth = '70%';
+                    replyBubble.style.padding = '8px 12px';
+                    replyBubble.style.backgroundColor = 'white';
+                    replyBubble.style.borderRadius = '8px 8px 8px 0';
+                    replyBubble.style.wordWrap = 'break-word';
+                    replyBubble.style.boxShadow = '0 1px 2px rgba(0, 0, 0, 0.1)';
+                    
+                    // 随机回复内容
+                    const replies = [
+                        '你好，有什么可以帮助你的吗？',
+                        '这个商品还在出售中，你有什么想问的？',
+                        '你好，感谢你的关注！',
+                        '这个商品的成色很新，可以放心购买。'
+                    ];
+                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                    replyBubble.textContent = randomReply;
+                    
+                    replyElement.appendChild(replyAvatar);
+                    replyElement.appendChild(replyBubble);
+                    chatContent.appendChild(replyElement);
+                    
+                    // 滚动到底部
+                    chatContent.scrollTop = chatContent.scrollHeight;
+                }, 1000 + Math.random() * 2000);
+            }
+            
+            // 添加发送按钮点击事件
+            sendButton.addEventListener('click', sendMessage);
+            
+            // 添加回车键发送消息
+            messageInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            sendButtonContainer.appendChild(sendButton);
+            chatInputArea.appendChild(messageInput);
+            chatInputArea.appendChild(sendButtonContainer);
+            
+            // 组装聊天窗口
+            chatWindow.appendChild(chatHeader);
+            chatWindow.appendChild(chatContent);
+            chatWindow.appendChild(chatInputArea);
+            
+            // 添加到页面
+            document.body.appendChild(chatWindow);
+        }
+        
+        // 联系卖家按钮事件
+        document.querySelector('.contact-btn').addEventListener('click', () => {
+            // 从详情页获取当前显示的商品ID
+            const currentProductId = detailPage.getAttribute('data-product-id');
+            
+            if (currentProductId && products[currentProductId]) {
+                const product = products[currentProductId];
+                // 打开聊天窗口
+                createChatWindow(product);
+            } else {
+                alert('无法获取商品信息，请先选择一个商品查看详情。');
+            }
+        });
+        
+        // 收藏按钮事件
+        document.querySelector('.collect-btn').addEventListener('click', function() {
+            const productId = detailPage.getAttribute('data-product-id');
+            if (productId && this.textContent === '收藏') {
+                // 添加收藏
+                collections.push(productId);
+                localStorage.setItem('userCollections', JSON.stringify(collections));
+                this.textContent = '已收藏';
+                this.style.backgroundColor = '#909399';
+                alert('收藏成功！');
+                // 刷新我的收藏页面
+                updateCollectionsPage();
+            } else {
+                // 取消收藏
+                collections = collections.filter(id => id !== productId);
+                localStorage.setItem('userCollections', JSON.stringify(collections));
+                this.textContent = '收藏';
+                this.style.backgroundColor = '#67c23a';
+                alert('已取消收藏！');
+                // 刷新我的收藏页面
+                updateCollectionsPage();
+            }
+        });
+        
+        // 更新收藏按钮状态
+        function updateCollectButtonStatus(productId) {
+            const collectBtn = document.querySelector('.collect-btn');
+            if (collectBtn) {
+                if (collections.includes(productId)) {
+                    collectBtn.textContent = '已收藏';
+                    collectBtn.style.backgroundColor = '#909399';
+                } else {
+                    collectBtn.textContent = '收藏';
+                    collectBtn.style.backgroundColor = '#67c23a';
+                }
+            }
+        }
+        
+        // 更新我的收藏页面
+        function updateCollectionsPage() {
+            const collectionsContent = document.getElementById('collections-content');
+            if (!collectionsContent) return;
+            
+            const collectionsGrid = document.createElement('div');
+            collectionsGrid.className = 'collections-grid';
+            
+            if (collections.length === 0) {
+                collectionsContent.innerHTML = `
+                    <div class="empty-profile-state">
+                        <div class="icon">❤️</div>
+                        <p>暂无收藏的商品</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            collectionsContent.innerHTML = '';
+            collectionsContent.appendChild(collectionsGrid);
+            
+            // 渲染收藏的商品
+            collections.forEach(productId => {
+                const product = products[productId];
+                if (product && product.status === 'selling') {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.title}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.title}</h3>
+                            <p class="product-price">¥${product.price}</p>
+                            <p class="product-seller">${product.seller}</p>
+                            <p class="product-time">${product.time}</p>
+                        </div>
+                    `;
+                    productCard.addEventListener('click', () => showProductDetail(productId));
+                    collectionsGrid.appendChild(productCard);
+                }
+            });
+        }
+        
+        // 发布商品按钮事件
+        document.querySelector('.publish-btn').addEventListener('click', () => {
+            showPublishPage();
+        });
+        
+        // 检查登录状态
+        function checkLoginStatus() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (!token || !user) {
+                // 未登录，跳转到登录页面
+                window.location.href = 'simple_login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // 显示用户信息
+        function displayUserInfo() {
+            const username = localStorage.getItem('user') || '用户';
+            const studentId = localStorage.getItem('studentId') || '';
+            const realName = localStorage.getItem('realName') || '';
+            
+            // 从userSettings对象中获取头像数据
+            const userSettings = JSON.parse(localStorage.getItem('userSettings')) || {};
+            const userAvatar = userSettings.avatar;
+            
+            // 显示用户名和认证信息
+            let userInfoText = `欢迎，${username}`;
+            if (studentId && realName) {
+                userInfoText += ` (${realName} ${studentId})`;
+            }
+            
+            // 创建头像元素
+            let avatarHtml = '';
+            if (userAvatar) {
+                // 有头像数据，显示头像图片
+                avatarHtml = `<img src="${userAvatar}" alt="用户头像" class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; margin-right: 10px;">`;
+            } else {
+                // 没有头像数据，显示用户名首字母作为默认头像
+                const initial = username.charAt(0).toUpperCase();
+                avatarHtml = `<div class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background-color: #409EFF; color: white; display: flex; align-items: center; justify-content: center; margin-right: 10px;">${initial}</div>`;
+            }
+            
+            // 设置用户信息区域的内容，包含头像和文本
+            document.querySelector('.user-info').innerHTML = avatarHtml + userInfoText;
+        }
+
+        // 退出登录按钮事件
+        document.querySelector('.login-btn').addEventListener('click', () => {
+            // 显示退出登录确认对话框
+            if (confirm('确定要退出登录吗？')) {
+                // 清除登录状态
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('studentId');
+                localStorage.removeItem('realName');
+                
+                // 显示退出成功提示
+                alert('已成功退出登录！');
+                
+                // 跳转到登录页面
+                window.location.href = 'simple_login.html';
+            }
+        });
+        
+        // 发布页面返回按钮事件
+        document.getElementById('publish-back-button').addEventListener('click', () => {
+            showProductList();
+        });
+        
+        // 取消发布按钮事件
+        document.getElementById('cancel-publish').addEventListener('click', () => {
+            showProductList();
+        });
+        
+        // 确认发布按钮事件
+        document.getElementById('submit-publish').addEventListener('click', () => {
+            try {
+                const title = document.getElementById('publish-title').value.trim();
+                const price = document.getElementById('publish-price').value;
+                const category = document.getElementById('publish-category').value;
+                const condition = document.getElementById('publish-condition').value;
+                const contact = document.getElementById('publish-contact').value.trim();
+                const description = document.getElementById('publish-description').value.trim();
+                
+                // 简单验证
+                if (!title) {
+                    alert('请输入商品标题！');
+                    return;
+                }
+                
+                if (!price || parseFloat(price) <= 0) {
+                    alert('请输入有效的商品价格！');
+                    return;
+                }
+                
+                if (!contact) {
+                    alert('请输入联系方式！');
+                    return;
+                }
+                
+                if (!description) {
+                    alert('请输入商品描述！');
+                    return;
+                }
+                
+                // 生成新商品ID（确保唯一）
+                const existingIds = Object.keys(products).map(id => parseInt(id));
+                const maxId = existingIds.length > 0 ? Math.max(...existingIds) : 0;
+                const newId = maxId + 1;
+                
+                // 创建当前日期时间
+                const now = new Date();
+                const dateStr = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+                
+                // 创建默认图片（SVG）
+                const defaultImage = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23409EFF'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-size='24' fill='white'%3E商品图片%3C/text%3E%3C/svg%3E";
+                
+                // 获取上传的文件
+                const imageInput = document.getElementById('publish-image');
+                const file = imageInput.files && imageInput.files[0];
+                
+                // 处理图片上传
+                if (file) {
+                    // 创建FileReader来读取图片文件
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        try {
+                            // 获取图片的DataURL
+                            const imageUrl = e.target.result;
+                            
+                            // 创建新商品对象
+                const newProduct = {
+                    id: newId,
+                    title: title,
+                    price: price,
+                    seller: getCurrentUsername(),
+                    time: dateStr,
+                    category: category,
+                    condition: condition,
+                    campus: document.getElementById('publish-campus').value,
+                    contact: contact,
+                    image: imageUrl,
+                    description: description,
+                    status: 'selling' // 默认状态为在售中
+                };
+                            
+                            // 将新商品添加到商品列表
+                            products[newId] = newProduct;
+                            // 保存商品数据到localStorage
+                            localStorage.setItem('products', JSON.stringify(products));
+                            
+                            // 动态创建新的商品卡片
+                            const productsContainer = document.querySelector('.product-grid');
+                            if (!productsContainer) {
+                                console.error('Product grid not found');
+                                alert('发布失败：找不到商品列表容器');
+                                return;
+                            }
+                            
+                            const newCard = document.createElement('div');
+                            newCard.className = 'product-card';
+                            newCard.setAttribute('data-id', newId);
+                            newCard.innerHTML = `
+                                <div class="product-image">
+                                    <img src="${imageUrl}" alt="${title}">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">${title}</h3>
+                                    <p class="product-price">¥${price}</p>
+                                    <p class="product-time">${dateStr}</p>
+                                </div>
+                            `;
+                            
+                            // 添加卡片点击事件
+                            newCard.addEventListener('click', () => {
+                                showProductDetail(newId);
+                            });
+                            
+                            // 将新卡片添加到商品容器（添加到最前面，最新发布）
+                            if (productsContainer.firstChild) {
+                                productsContainer.insertBefore(newCard, productsContainer.firstChild);
+                            } else {
+                                productsContainer.appendChild(newCard);
+                            }
+                            
+                            // 更新商品数量显示
+                            const productCount = document.querySelector('.product-count');
+                            if (productCount) {
+                                productCount.textContent = `共 ${Object.keys(products).length} 件商品`;
+                            }
+                            
+                            // 显示发布成功提示
+                            alert('商品发布成功！');
+                            
+                            // 重置表单
+                            document.getElementById('publish-title').value = '';
+                            document.getElementById('publish-price').value = '';
+                            document.getElementById('publish-category').value = '数码产品'; // 重置为默认值
+                            document.getElementById('publish-condition').value = '全新'; // 重置为默认值
+                            document.getElementById('publish-campus').value = '花溪校区'; // 重置为默认值
+                            document.getElementById('publish-contact').value = '';
+                            document.getElementById('publish-description').value = '';
+                            document.getElementById('publish-image').value = '';
+                            
+                            // 刷新"我的商品"列表
+                            refreshMyProductsList();
+                            // 返回商品列表
+                            showProductList();
+                        } catch (error) {
+                            console.error('处理图片时出错:', error);
+                            alert('发布失败，请重试！');
+                        }
+                    };
+                    
+                    reader.onerror = function() {
+                        alert('图片读取失败，请重试！');
+                    };
+                    
+                    // 读取图片文件为DataURL
+                    reader.readAsDataURL(file);
+                } else {
+                    // 没有上传图片，使用默认图片
+                    // 创建新商品对象
+                const newProduct = {
+                    id: newId,
+                    title: title,
+                    price: price,
+                    seller: getCurrentUsername(),
+                    time: dateStr,
+                    category: category,
+                    condition: condition,
+                    campus: document.getElementById('publish-campus').value,
+                    contact: contact,
+                    image: defaultImage,
+                    description: description,
+                    status: 'selling' // 默认状态为在售中
+                };
+                    
+                    // 将新商品添加到商品列表
+                    products[newId] = newProduct;
+                    // 保存商品数据到localStorage
+                    localStorage.setItem('products', JSON.stringify(products));
+                    
+                    // 动态创建新的商品卡片
+                    const productsContainer = document.querySelector('.product-grid');
+                    if (!productsContainer) {
+                        console.error('Product grid not found');
+                        alert('发布失败：找不到商品列表容器');
+                        return;
+                    }
+                    
+                    const newCard = document.createElement('div');
+                    newCard.className = 'product-card';
+                    newCard.setAttribute('data-id', newId);
+                    newCard.innerHTML = `
+                        <div class="product-image">
+                            <img src="${defaultImage}" alt="${title}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${title}</h3>
+                            <p class="product-price">¥${price}</p>
+                            <p class="product-time">${dateStr}</p>
+                        </div>
+                    `;
+                }
+                
+                // 添加卡片点击事件 (仅在没有上传文件的情况下执行这部分代码)
+                if (!file) {
+                    newCard.addEventListener('click', () => {
+                        showProductDetail(newId);
+                    });
+                    
+                    // 将新卡片添加到商品容器（添加到最前面，最新发布）
+                    if (productsContainer.firstChild) {
+                        productsContainer.insertBefore(newCard, productsContainer.firstChild);
+                    } else {
+                        productsContainer.appendChild(newCard);
+                    }
+                    
+                    // 更新商品数量显示
+                    const productCount = document.querySelector('.product-count');
+                    if (productCount) {
+                        productCount.textContent = `共 ${Object.keys(products).length} 件商品`;
+                    }
+                    
+                    // 显示发布成功提示
+                    alert('商品发布成功！');
+                    
+                    // 重置表单
+                    document.getElementById('publish-title').value = '';
+                    document.getElementById('publish-price').value = '';
+                    document.getElementById('publish-category').value = '数码产品'; // 重置为默认值
+                    document.getElementById('publish-condition').value = '全新'; // 重置为默认值
+                    document.getElementById('publish-campus').value = '花溪校区'; // 重置为默认值
+                    document.getElementById('publish-contact').value = '';
+                    document.getElementById('publish-description').value = '';
+                    document.getElementById('publish-image').value = '';
+                    
+                    // 刷新"我的商品"列表
+                    refreshMyProductsList();
+                    // 返回商品列表
+                    showProductList();
+                }
+            } catch (error) {
+                console.error('发布商品时出错:', error);
+                alert('发布失败，请重试！');
+            }
+        });
+        
+        // 显示发布商品页面
+        function showPublishPage() {
+            listPage.classList.remove('active');
+            detailPage.classList.remove('active');
+            myProductsPage.classList.remove('active');
+            publishPage.classList.add('active');
+            
+            // 明确隐藏个人中心页面
+            const userCenterPage = document.getElementById('user-center-page');
+            if (userCenterPage) {
+                userCenterPage.style.display = 'none';
+                userCenterPage.style.zIndex = '';
+                userCenterPage.classList.remove('active');
+            }
+        }
+        
+        // 显示商品列表页面
+        function showProductList() {
+            publishPage.classList.remove('active');
+            detailPage.classList.remove('active');
+            myProductsPage.classList.remove('active');
+            listPage.classList.add('active');
+            
+            // 明确隐藏个人中心页面
+            const userCenterPage = document.getElementById('user-center-page');
+            if (userCenterPage) {
+                userCenterPage.style.display = 'none';
+                userCenterPage.style.zIndex = '';
+                userCenterPage.classList.remove('active');
+            }
+        }
+        
+        // 刷新我的商品列表
+        function refreshMyProductsList() {
+            const currentUsername = getCurrentUsername();
+            const sellingGrid = document.getElementById('selling-products-grid');
+            const soldGrid = document.getElementById('sold-products-grid');
+            const myProductsList = document.getElementById('my-products-list');
+            
+            // 清空现有商品
+            sellingGrid.innerHTML = '';
+            soldGrid.innerHTML = '';
+            if (myProductsList) {
+                myProductsList.innerHTML = '';
+            }
+            
+            // 分类商品
+            const sellingProducts = [];
+            const soldProducts = [];
+            const allMyProducts = [];
+            
+            for (const id in products) {
+                const product = products[id];
+                if (product.seller === currentUsername) {
+                    allMyProducts.push(product); // 添加到我发布的所有商品列表
+                    
+                    if (product.status === 'selling') {
+                        sellingProducts.push(product);
+                    } else if (product.status === 'sold') {
+                        soldProducts.push(product);
+                    }
+                }
+            }
+            
+            // 渲染在售商品
+            if (sellingProducts.length === 0) {
+                sellingGrid.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无在售商品</p>
+                    </div>
+                `;
+            } else {
+                sellingProducts.forEach(product => {
+                    const card = createManagementCard(product, true);
+                    sellingGrid.appendChild(card);
+                });
+            }
+            
+            // 渲染已售出商品
+            if (soldProducts.length === 0) {
+                soldGrid.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无已售出商品</p>
+                    </div>
+                `;
+            } else {
+                soldProducts.forEach(product => {
+                    const card = createManagementCard(product, false);
+                    soldGrid.appendChild(card);
+                });
+            }
+            
+            // 渲染个人中心"我发布的"商品列表
+            if (myProductsList) {
+                if (allMyProducts.length === 0) {
+                    myProductsList.innerHTML = `
+                        <div class="empty-state">
+                            <p>您还没有发布任何商品</p>
+                            <p class="empty-hint">去发布商品吧！</p>
+                        </div>
+                    `;
+                } else {
+                    // 根据当前选中的筛选条件显示商品
+                    const activeFilter = document.querySelector('.filter-btn.active');
+                    const filter = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
+                    
+                    let filteredProducts = [];
+                    if (filter === 'all') {
+                        filteredProducts = allMyProducts;
+                    } else if (filter === 'selling') {
+                        filteredProducts = allMyProducts.filter(p => p.status === 'selling');
+                    } else if (filter === 'offline') {
+                        filteredProducts = allMyProducts.filter(p => p.status !== 'selling');
+                    }
+                    
+                    if (filteredProducts.length === 0) {
+                        myProductsList.innerHTML = `
+                            <div class="empty-state">
+                                <div>📦</div>
+                                <p>暂无${filter === 'selling' ? '在售' : '下架'}商品</p>
+                            </div>
+                        `;
+                    } else {
+                        filteredProducts.forEach(product => {
+                            const card = createManagementCard(product, product.status === 'selling');
+                            myProductsList.appendChild(card);
+                        });
+                    }
+                }
+            }
+        }
+        
+        // 创建商品管理卡片
+        function createManagementCard(product, isSelling) {
+            const card = document.createElement('div');
+            card.className = 'management-card';
+            card.setAttribute('data-id', product.id);
+            
+            // 截取用于显示的短标题
+            const displayTitle = product.title.length > 20 ? product.title.substring(0, 20) + '...' : product.title;
+            
+            let actionsHtml = '';
+            if (isSelling) {
+                actionsHtml = `
+                    <div class="management-actions">
+                        <button class="edit-btn" data-id="${product.id}">编辑</button>
+                        <button class="offline-btn" data-id="${product.id}">下架</button>
+                        <button class="delete-btn" data-id="${product.id}">删除</button>
+                    </div>
+                `;
+            } else {
+                actionsHtml = `
+                    <div class="management-actions">
+                        <button class="delete-btn" data-id="${product.id}">删除</button>
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = `
+                <div class="management-image">
+                    <img src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="management-info">
+                    <h3 class="management-title">${displayTitle}</h3>
+                    <div class="management-price">¥${product.price}</div>
+                    <div class="management-meta">
+                        <div>发布时间：${product.time}</div>
+                        <div>分类：${product.category}</div>
+                        ${product.condition ? `<div>新旧程度：${product.condition}</div>` : ''}
+                    </div>
+                    ${actionsHtml}
+                </div>
+            `;
+            
+            // 添加编辑按钮事件
+            if (isSelling) {
+                const editBtn = card.querySelector('.edit-btn');
+                editBtn.addEventListener('click', () => {
+                    openEditModal(product.id);
+                });
+                
+                // 添加下架按钮事件
+                const offlineBtn = card.querySelector('.offline-btn');
+                offlineBtn.addEventListener('click', () => {
+                    if (confirm(`确定要下架商品"${product.title}"吗？`)) {
+                        offlineProduct(product.id);
+                    }
+                });
+            }
+            
+            // 添加删除按钮事件
+            const deleteBtn = card.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', () => {
+                if (confirm(`确定要删除商品"${product.title}"吗？删除后不可恢复。`)) {
+                    deleteProduct(product.id);
+                }
+            });
+            
+            return card;
+        }
+        
+        // 下架商品
+        function offlineProduct(productId) {
+            if (products[productId]) {
+                products[productId].status = 'sold'; // 更改为sold状态表示下架/已售出
+                alert('商品已成功下架！');
+                refreshMyProductsList();
+                // 同时也需要更新主页面的商品列表
+                renderAllProducts();
+            }
+        }
+        
+        // 删除商品
+        function deleteProduct(productId) {
+            if (products[productId]) {
+                delete products[productId];
+                // 保存商品数据到localStorage
+                localStorage.setItem('products', JSON.stringify(products));
+                alert('商品已成功删除！');
+                refreshMyProductsList();
+                // 同时也需要更新主页面的商品列表
+                renderAllProducts();
+            }
+        }
+        
+        // 打开编辑商品弹窗
+        function openEditModal(productId) {
+            const product = products[productId];
+            if (!product) return;
+            
+            // 更新编辑表单
+            document.getElementById('edit-title').value = product.title;
+            document.getElementById('edit-price').value = product.price;
+            document.getElementById('edit-category').value = product.category || '其他物品';
+            document.getElementById('edit-condition').value = product.condition || '全新';
+            document.getElementById('edit-contact').value = product.contact || '';
+            document.getElementById('edit-description').value = product.description;
+            
+            // 存储当前编辑的商品ID
+            document.getElementById('edit-modal').setAttribute('data-product-id', productId);
+            
+            // 显示弹窗
+            document.getElementById('edit-modal').classList.add('active');
+        }
+        
+        // 关闭编辑商品弹窗
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.remove('active');
+        }
+        
+        // 保存商品编辑
+        function saveProductEdit() {
+            const productId = document.getElementById('edit-modal').getAttribute('data-product-id');
+            const product = products[productId];
+            if (!product) return;
+            
+            try {
+                const title = document.getElementById('edit-title').value.trim();
+                const price = document.getElementById('edit-price').value;
+                const category = document.getElementById('edit-category').value;
+                const condition = document.getElementById('edit-condition').value;
+                const contact = document.getElementById('edit-contact').value.trim();
+                const description = document.getElementById('edit-description').value.trim();
+                
+                // 简单验证
+                if (!title) {
+                    alert('请输入商品标题！');
+                    return;
+                }
+                
+                if (!price || parseFloat(price) <= 0) {
+                    alert('请输入有效的商品价格！');
+                    return;
+                }
+                
+                if (!contact) {
+                    alert('请输入联系方式！');
+                    return;
+                }
+                
+                if (!description) {
+                    alert('请输入商品描述！');
+                    return;
+                }
+                
+                // 更新商品信息
+                product.title = title;
+                product.price = price;
+                product.category = category;
+                product.condition = condition;
+                product.contact = contact;
+                product.description = description;
+                
+                // 保存商品数据到localStorage
+                localStorage.setItem('products', JSON.stringify(products));
+                
+                // 关闭弹窗
+                closeEditModal();
+                
+                // 刷新列表
+                refreshMyProductsList();
+                renderAllProducts();
+                
+                alert('商品信息已成功更新！');
+            } catch (error) {
+                console.error('保存商品编辑时出错:', error);
+                alert('保存失败，请重试！');
+            }
+        }
+        
+        // 编辑弹窗事件
+        document.querySelector('.close-modal').addEventListener('click', closeEditModal);
+        document.getElementById('cancel-edit').addEventListener('click', closeEditModal);
+        document.getElementById('save-edit').addEventListener('click', saveProductEdit);
+        
+        // 点击弹窗外部关闭弹窗
+        document.getElementById('edit-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('edit-modal')) {
+                closeEditModal();
+            }
+        });
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('edit-modal').classList.contains('active')) {
+                closeEditModal();
+            }
+        });
+        
+        // 个人主页相关功能
+        // 显示用户个人主页（公开视图）
+        function showUserProfile(username) {
+            // 隐藏所有页面
+            document.getElementById('main-page').classList.remove('active');
+            document.getElementById('publish-page').classList.remove('active');
+            document.getElementById('my-products-page').classList.remove('active');
+            document.getElementById('message-center-page').classList.remove('active');
+            document.getElementById('user-center-page').classList.remove('active');
+            
+            // 显示个人主页
+            const profilePage = document.getElementById('user-profile-page');
+            profilePage.classList.add('active');
+            
+            // 加载用户信息
+            loadUserProfileInfo(username);
+            
+            // 加载用户的在售商品
+            loadUserProducts(username);
+            
+            // 加载用户评价
+            loadUserReviews(username);
+        }
+        
+        // 显示用户个人中心（管理页面）
+        function showUserCenter() {
+            // 为了演示方便，暂时跳过严格的登录检查
+            // 在实际环境中应该恢复严格的登录验证
+            const currentUser = localStorage.getItem('user') || '测试用户';
+            console.log('导航到个人中心页面');
+            
+            // 隐藏所有其他页面，确保主页面完全不可见
+            const allPages = document.querySelectorAll('.page, .user-profile-page');
+            allPages.forEach(page => {
+                if (page.id !== 'user-center-page') {
+                    page.classList.remove('active');
+                    page.style.display = 'none'; // 强制隐藏所有其他页面
+                }
+            });
+            
+            // 特别确保主页面完全隐藏
+            const mainPage = document.getElementById('main-page');
+            if (mainPage) {
+                mainPage.style.display = 'none';
+                mainPage.classList.remove('active');
+            }
+            
+            // 显示个人中心页面作为独立页面
+            const userCenterPage = document.getElementById('user-center-page');
+            if (userCenterPage) {
+                // 重置显示状态
+                userCenterPage.style.display = 'block';
+                userCenterPage.classList.add('active');
+                
+                // 确保页面是可见的顶层元素
+                userCenterPage.style.zIndex = '100';
+                userCenterPage.style.position = 'relative';
+                
+                console.log('个人中心页面已作为独立页面显示');
+            } else {
+                console.error('个人中心页面元素未找到');
+            }
+            
+            // 确保第一个选项卡及其内容区域处于激活状态
+            const activeTab = document.querySelector('.user-center-tab.active');
+            const firstTab = document.querySelector('.user-center-tab');
+            if (activeTab) {
+                activeTab.click();
+            } else if (firstTab) {
+                firstTab.click();
+            }
+            
+            // 加载用户设置信息
+            loadUserSettings();
+            
+            // 默认激活第一个选项卡
+        }
+        
+        // 为个人中心选项卡添加切换功能
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.user-center-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // 移除所有选项卡的活动状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // 添加当前选项卡的活动状态
+                    tab.classList.add('active');
+                    
+                    // 隐藏所有内容区域
+                    const contents = document.querySelectorAll('.tab-content');
+                    contents.forEach(content => content.classList.remove('active'));
+                    
+                    // 显示对应内容区域
+                    const activeContent = document.getElementById(`${tabId}-content`);
+                    if (activeContent) {
+                        activeContent.classList.add('active');
+                    }
+                    
+                    // 根据选项卡ID加载对应内容
+                    if (tabId === 'settings') {
+                        loadUserSettings();
+                    }
+                });
+            });
+            
+            // 为商品筛选按钮添加点击事件
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 移除所有按钮的活动状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // 添加当前按钮的活动状态
+                    btn.classList.add('active');
+                    
+                    // 获取筛选条件
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    // 根据筛选条件刷新商品列表
+                    filterMyProducts(filterValue);
+                });
+            });
+        });
+        
+        // 筛选我的商品列表
+        function filterMyProducts(filter) {
+            const productsList = document.getElementById('my-products-list');
+            if (!productsList) return;
+            
+            const currentUsername = getCurrentUsername();
+            const allMyProducts = [];
+            
+            // 获取当前用户的所有商品
+            for (const id in products) {
+                const product = products[id];
+                if (product.seller === currentUsername) {
+                    allMyProducts.push(product);
+                }
+            }
+            
+            // 根据筛选条件过滤商品
+            let filteredProducts = [];
+            if (filter === 'all') {
+                filteredProducts = allMyProducts;
+            } else if (filter === 'selling') {
+                filteredProducts = allMyProducts.filter(p => p.status === 'selling');
+            } else if (filter === 'offline') {
+                // 明确筛选状态为offline的商品
+                filteredProducts = allMyProducts.filter(p => p.status === 'offline');
+            }
+            
+            // 清空列表
+            productsList.innerHTML = '';
+            
+            // 渲染过滤后的商品
+            if (filteredProducts.length === 0) {
+                productsList.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无${filter === 'all' ? '发布的' : filter === 'selling' ? '在售' : '下架'}商品</p>
+                    </div>
+                `;
+            } else {
+                filteredProducts.forEach(product => {
+                    const card = createManagementCard(product, product.status === 'selling');
+                    productsList.appendChild(card);
+                });
+            }
+        }
+        
+        // 个人中心选项卡切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为个人中心选项卡添加点击事件
+            const tabs = document.querySelectorAll('.user-center-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 获取选项卡对应的内容ID
+                    const tabId = this.getAttribute('data-tab');
+                    let contentId;
+                    
+                    // 根据data-tab值确定对应的content ID
+                    switch(tabId) {
+                        case 'sold-products':
+                            contentId = 'sold-products-content';
+                            break;
+                        case 'bought-products':
+                            contentId = 'bought-products-content';
+                            break;
+                        case 'collections':
+                contentId = 'collections-content';
+                updateCollectionsPage();
+                            break;
+                        case 'reviews':
+                            contentId = 'reviews-content';
+                            break;
+                        case 'settings':
+                            contentId = 'settings-content';
+                            break;
+                        default:
+                            contentId = 'sold-products-content';
+                    }
+                    
+                    // 移除所有选项卡的active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // 为当前点击的选项卡添加active类
+                    this.classList.add('active');
+                    
+                    // 隐藏所有内容区域
+                    const contents = document.querySelectorAll('.tab-content');
+                    contents.forEach(content => {
+                        content.style.display = 'none';
+                        content.classList.remove('active');
+                    });
+                    
+                    // 显示对应内容区域
+                    const activeContent = document.getElementById(contentId);
+                    if (activeContent) {
+                        activeContent.style.display = 'block';
+                        activeContent.classList.add('active');
+                    }
+                    
+                    // 仅在需要时加载特定内容
+                });
+            });
+            
+            // 为商品筛选按钮添加点击事件
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // 为当前点击的按钮添加active类
+                    this.classList.add('active');
+                    
+                    // 获取筛选条件
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 调用筛选函数
+                    filterMyProducts(filter);
+                });
+            });
+        });
+        
+        // 保存账号设置
+        function saveAccountSettings() {
+            const nickname = document.getElementById('setting-nickname').value;
+            const contact = document.getElementById('setting-contact').value;
+            const bio = document.getElementById('setting-bio').value;
+            
+            // 在实际应用中，这里应该发送请求到服务器保存设置
+            // 这里仅作为演示
+            alert('设置已保存！');
+            
+            // 更新用户信息
+            const user = JSON.parse(localStorage.getItem('user') || '{"username":""}');
+            user.nickname = nickname || user.username;
+            user.contact = contact;
+            user.bio = bio;
+            localStorage.setItem('user', JSON.stringify(user));
+        }
+        
+        // 加载用户个人信息
+        function loadUserProfileInfo(username) {
+            // 模拟用户数据
+            const userData = {
+                name: username,
+                joinDate: '2023-01-01',
+                level: '普通用户',
+                transactions: Math.floor(Math.random() * 50),
+                rating: 100 - Math.floor(Math.random() * 10) + '%',
+                isVerified: true
+            };
+            
+            // 更新页面显示
+            document.getElementById('profile-avatar').textContent = username.charAt(0).toUpperCase();
+            
+            let nameHtml = userData.name;
+            if (userData.isVerified) {
+                nameHtml += ' <span class="school-verified">已认证</span>';
+            }
+            document.getElementById('profile-name').innerHTML = nameHtml;
+            
+            document.getElementById('profile-meta').textContent = `加入平台时间: ${userData.joinDate}`;
+            document.getElementById('stat-level').textContent = userData.level;
+            document.getElementById('stat-transactions').textContent = userData.transactions;
+            document.getElementById('stat-rating').textContent = userData.rating;
+            
+            // 设置联系按钮事件
+            document.querySelector('.contact-profile-btn').onclick = () => {
+                openChatWithUser(username);
+            };
+        }
+        
+        // 加载用户在售商品
+        function loadUserProducts(username) {
+            const productsList = document.getElementById('profile-products-list');
+            
+            // 筛选该用户的在售商品
+            const userProducts = products.filter(product => 
+                product.seller === username && product.status === 'selling'
+            );
+            
+            if (userProducts.length === 0) {
+                productsList.innerHTML = `
+                    <div class="empty-profile-state">
+                        <div class="icon">🛒</div>
+                        <p>该用户暂无在售商品</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 清空并填充商品列表
+            productsList.innerHTML = '';
+            userProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = createProductCard(product);
+                productsList.appendChild(productCard);
+                
+                // 添加点击事件
+                productCard.addEventListener('click', () => {
+                    openProductDetail(product.id);
+                });
+            });
+        }
+        
+        // 加载用户评价
+        function loadUserReviews(username) {
+            const reviewsList = document.getElementById('reviews-list');
+            
+            // 模拟评价数据
+            const mockReviews = [
+                {
+                    author: '用户A',
+                    rating: 5,
+                    content: '商品与描述一致，卖家发货很快，服务态度很好！',
+                    time: '2023-05-15 14:30'
+                },
+                {
+                    author: '用户B',
+                    rating: 4,
+                    content: '整体不错，价格也合理，值得购买。',
+                    time: '2023-04-20 09:15'
+                }
+            ];
+            
+            // 随机显示1-2条评价
+            const randomCount = Math.floor(Math.random() * 2) + 1;
+            const reviews = mockReviews.slice(0, randomCount);
+            
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = `
+                    <div class="empty-profile-state">
+                        <div class="icon">💬</div>
+                        <p>暂无评价</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 清空并填充评价列表
+            reviewsList.innerHTML = '';
+            reviews.forEach(review => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                // 生成星级评价
+                let starsHtml = '';
+                for (let i = 0; i < review.rating; i++) {
+                    starsHtml += '★';
+                }
+                
+                reviewItem.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-author">${review.author}</span>
+                        <span class="review-rating">${starsHtml}</span>
+                    </div>
+                    <div class="review-content">${review.content}</div>
+                    <div class="review-time">${review.time}</div>
+                `;
+                
+                reviewsList.appendChild(reviewItem);
+            });
+        }
+        
+        // 头像上传功能初始化
+        function initAvatarUpload() {
+            const avatarUpload = document.getElementById('avatar-upload');
+            const avatarPreview = document.getElementById('avatar-preview');
+            const avatarPlaceholder = document.getElementById('avatar-placeholder');
+            const avatarPreviewContainer = document.querySelector('.avatar-preview');
+            
+            if (avatarUpload && avatarPreview && avatarPlaceholder && avatarPreviewContainer) {
+                // 点击预览区域也能选择文件
+                avatarPreviewContainer.addEventListener('click', () => {
+                    avatarUpload.click();
+                });
+                
+                // 文件选择事件
+                avatarUpload.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        // 验证文件大小（2MB）
+                        if (file.size > 2 * 1024 * 1024) {
+                            alert('文件大小不能超过2MB');
+                            return;
+                        }
+                        
+                        // 验证文件类型
+                        const validTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                        if (!validTypes.includes(file.type)) {
+                            alert('请上传JPG、PNG或GIF格式的图片');
+                            return;
+                        }
+                        
+                        // 预览图片
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            avatarPreview.src = event.target.result;
+                            avatarPreview.style.display = 'block';
+                            avatarPlaceholder.style.display = 'none';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+        
+        // 加载用户设置
+        function loadUserSettings() {
+            const currentUser = getCurrentUsername();
+            
+            // 从localStorage获取用户设置（如果有）
+            const userSettings = JSON.parse(localStorage.getItem('userSettings')) || {};
+            
+            document.getElementById('setting-nickname').value = userSettings.nickname || currentUser;
+            document.getElementById('setting-contact').value = userSettings.contact || '';
+            document.getElementById('setting-bio').value = userSettings.bio || '';
+            
+            // 加载头像
+            const avatarPreview = document.getElementById('avatar-preview');
+            const avatarPlaceholder = document.getElementById('avatar-placeholder');
+            
+            if (avatarPreview && avatarPlaceholder && userSettings.avatar) {
+                avatarPreview.src = userSettings.avatar;
+                avatarPreview.style.display = 'block';
+                avatarPlaceholder.style.display = 'none';
+            }
+        }
+        
+        // 保存账号设置
+        function saveAccountSettings() {
+            const nickname = document.getElementById('setting-nickname').value;
+            const contact = document.getElementById('setting-contact').value;
+            const bio = document.getElementById('setting-bio').value;
+            
+            // 简单验证
+            if (!nickname.trim()) {
+                alert('昵称不能为空');
+                return;
+            }
+            
+            // 获取头像数据
+            const avatarPreview = document.getElementById('avatar-preview');
+            let avatar = null;
+            if (avatarPreview && avatarPreview.src && avatarPreview.style.display !== 'none') {
+                avatar = avatarPreview.src;
+            }
+            
+            // 保存到localStorage
+            const userSettings = {
+                nickname,
+                contact,
+                bio,
+                avatar
+            };
+            
+            localStorage.setItem('userSettings', JSON.stringify(userSettings));
+            alert('设置已保存');
+        }
+        
+        // 个人中心选项卡切换
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初始化头像上传功能
+            initAvatarUpload();
+            
+            // 为个人中心选项卡添加点击事件
+            const tabs = document.querySelectorAll('.user-center-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 移除所有选项卡的active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 添加当前选项卡的active类
+                    tab.classList.add('active');
+                    
+                    // 隐藏所有内容
+                    const contents = document.querySelectorAll('.tab-content');
+                    contents.forEach(content => content.classList.remove('active'));
+                    
+                    // 显示对应内容
+                    const tabId = tab.getAttribute('data-tab');
+                    const activeContent = document.getElementById(`${tabId}-content`);
+                    if (activeContent) {
+                        activeContent.classList.add('active');
+                    }
+                    
+                    // 根据选项卡加载不同内容
+                    if (tabId === 'my-products') {
+                        refreshMyProductsList();
+                    }
+                });
+            });
+            
+            // 为个人中心返回按钮添加点击事件
+            const userCenterBackButton = document.querySelector('.user-center-back-button') || 
+                                        document.querySelector('#user-center-back-button') ||
+                                        document.querySelector('.back-button');
+            if (userCenterBackButton) {
+                userCenterBackButton.addEventListener('click', showMainPage);
+                console.log('个人中心返回按钮事件绑定成功');
+            } else {
+                console.log('未找到个人中心返回按钮');
+            }
+            
+            // 为商品卡片中的卖家名称添加点击事件
+            document.addEventListener('click', (e) => {
+                const sellerLink = e.target.closest('.product-seller');
+                if (sellerLink) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const sellerName = sellerLink.textContent.replace('卖家: ', '');
+                    showUserProfile(sellerName);
+                }
+            });
+            
+            // 添加个人中心按钮（如果需要）
+            // 这里假设导航栏已经有相应按钮
+        });
+        
+        // 打开与用户的聊天
+        function openChatWithUser(username) {
+            // 显示消息中心页面
+            showMessageCenter();
+            
+            // 模拟打开与该用户的聊天
+            alert(`正在打开与 ${username} 的聊天窗口`);
+            // 实际实现中应该调用现有的聊天窗口创建函数
+        }
+    </script>
+</body>
+</html>
